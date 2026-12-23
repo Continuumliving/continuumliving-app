@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Continuum Living · The Residency",
-    short_name: "Continuum",
+    name: "Almina Residences · Owners",
+    short_name: "Almina",
     description:
-      "Classes, events, your coach and your personal health brief, for residents of Continuum Living residences.",
+      "Classes, events, your coach and your personal health brief, for owners at Almina Residences.",
     display: "standalone",
     orientation: "portrait",
     start_url: "/today",

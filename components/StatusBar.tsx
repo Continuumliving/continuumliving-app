@@ -20,8 +20,9 @@ export function StatusBar() {
   return (
     <div className="status-bar">
       <span>{time}</span>
-      <span className="center">
-        CONTINUUM<em> · </em>LIVING
+      <span className="center" style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1.15 }}>
+        <span>ALMINA</span>
+        <small style={{ fontSize: "7.5px", letterSpacing: ".32em", opacity: 0.7, marginTop: 2 }}>RESIDENCES · BY EDELBURG</small>
       </span>
       <span aria-hidden />
     </div>

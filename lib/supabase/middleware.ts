@@ -1,8 +1,17 @@
 import { supabaseAnonKey, supabaseUrl } from "./env";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { DEMO } from "@/lib/demo";
 
 export async function updateSession(request: NextRequest) {
+  if (DEMO) {
+    const p = request.nextUrl.pathname;
+    if (p === "/signin" || p === "/signup" || p === "/forgot") {
+      const u = request.nextUrl.clone(); u.pathname = "/today"; u.search = "";
+      return NextResponse.redirect(u);
+    }
+    return NextResponse.next();
+  }
   let response = NextResponse.next({
     request: { headers: request.headers },
   });

@@ -1,14 +1,14 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
-  title: "Continuum Living · Owners",
+  title: "Almina Residences · Owners",
   description:
-    "Classes, events, your coach and your personal health brief, for residents of Continuum Living residences.",
-  applicationName: "Continuum",
+    "Classes, events, your coach and your personal health brief, for owners at Almina Residences.",
+  applicationName: "Almina",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Continuum",
+    title: "Almina",
     statusBarStyle: "default",
   },
   formatDetection: {

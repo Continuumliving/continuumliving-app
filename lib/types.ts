@@ -86,8 +86,8 @@ export interface SessionHistoryRow {
 export const DEVELOPMENTS: Record<Development, DevelopmentRow> = {
   almina: {
     id: "almina",
-    name: "Private Residences",
-    location: "",
+    name: "Almina Residences",
+    location: "Estepona",
     series: "Series One",
     accent: "terracotta",
   },

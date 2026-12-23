@@ -16,7 +16,7 @@ export default function EventsPage() {
   return (
     <main className="oa">
       <div>
-        <div className="oa-eyebrow">Residents only</div>
+        <div className="oa-eyebrow">Owners only</div>
         <h1 className="oa-h1">Events</h1>
       </div>
       {list.length === 0 && (

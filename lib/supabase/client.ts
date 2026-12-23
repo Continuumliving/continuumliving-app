@@ -2,6 +2,7 @@
 
 import { supabaseAnonKey, supabaseUrl } from "./env";
 import { createBrowserClient } from "@supabase/ssr";
+import { DEMO, demoClient } from "@/lib/demo";
 
 let client: ReturnType<typeof createBrowserClient> | null = null;
 
@@ -12,6 +13,7 @@ function looksLikePlaceholder(value: string): boolean {
 }
 
 export function getBrowserClient() {
+  if (DEMO) return demoClient() as ReturnType<typeof createBrowserClient>;
   if (client) return client;
 
   // NOTE: NEXT_PUBLIC_* variables are inlined at BUILD time by Next.js.

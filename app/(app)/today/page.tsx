@@ -70,7 +70,7 @@ export default function HomePage() {
       ) : (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src="/img/gymv.webp" alt="" />
+          <img fetchPriority="high" decoding="async" src="/img/almina/gym_h.webp" alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">This week</div>
@@ -117,7 +117,7 @@ export default function HomePage() {
       {nextEvent && (
         <Link href="/events" className="oa-card oa-dark oa-event-mini">
           <LogoMark className="oa-wm" />
-          <div className="oa-eyebrow g" style={{ position: "relative" }}>Resident event · {eventWhen(nextEvent)}</div>
+          <div className="oa-eyebrow g" style={{ position: "relative" }}>Owners event · {eventWhen(nextEvent)}</div>
           <div style={{ fontSize: 19, fontWeight: 500, marginTop: 6, position: "relative" }}>{nextEvent.title}</div>
           <div style={{ fontSize: 13, opacity: 0.75, marginTop: 2, position: "relative" }}>
             {going ? "You are going ✓" : `${Math.max(eventLeft, 0)} seats left`}
@@ -125,7 +125,7 @@ export default function HomePage() {
         </Link>
       )}
 
-      <div className="oa-footnote">Continuum Living · Private Residences</div>
+      <div className="oa-footnote">Almina Residences · Edelburg Development · Programme by Continuum Living</div>
     </main>
   );
 }

@@ -78,7 +78,7 @@ export function InstallPrompt() {
       <div className="oa-install-scrim" onClick={close} />
       <div className="oa-install-card">
         <div className="oa-install-logo"><LogoMark /></div>
-        <h2 id="oa-install-t" className="oa-h2" style={{ textAlign: "center" }}>Keep Continuum on your Home Screen</h2>
+        <h2 id="oa-install-t" className="oa-h2" style={{ textAlign: "center" }}>Keep Almina on your Home Screen</h2>
         <p className="oa-sub" style={{ textAlign: "center", margin: "6px 0 0", lineHeight: 1.5 }}>
           Opens like an app, full screen, with messages from your coach as notifications.
         </p>
@@ -101,14 +101,14 @@ export function InstallPrompt() {
               <>
                 <li><span className="n">1</span><span>Tap <b>Share</b> at the bottom of the screen</span>{ShareIcon}</li>
                 <li><span className="n">2</span><span>Scroll down, tap <b>Add to Home Screen</b></span>{AddIcon}</li>
-                <li><span className="n">3</span><span>Tap <b>Add</b>, then open Continuum from your Home Screen</span></li>
+                <li><span className="n">3</span><span>Tap <b>Add</b>, then open Almina from your Home Screen</span></li>
               </>
             )}
             {variant === "chrome" && (
               <>
                 <li><span className="n">1</span><span>Tap <b>Share</b> at the top right, next to the address</span>{ShareIcon}</li>
                 <li><span className="n">2</span><span>Tap <b>Add to Home Screen</b></span>{AddIcon}</li>
-                <li><span className="n">3</span><span>Tap <b>Add</b>, then open Continuum from your Home Screen</span></li>
+                <li><span className="n">3</span><span>Tap <b>Add</b>, then open Almina from your Home Screen</span></li>
               </>
             )}
           </ol>

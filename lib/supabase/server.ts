@@ -1,8 +1,10 @@
 import { supabaseAnonKey, supabaseUrl } from "./env";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { DEMO, demoClient } from "@/lib/demo";
 
 export function getServerClient() {
+  if (DEMO) return demoClient() as ReturnType<typeof createServerClient>;
   const cookieStore = cookies();
   const url = supabaseUrl();
   const anonKey = supabaseAnonKey();
