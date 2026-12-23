@@ -127,7 +127,7 @@ function seed(): Record<string, Row[]> {
   ];
 
   const coach_messages: Row[] = [
-    { id: "cm-1", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Welcome to Almina, Alexander. Your baseline is booked for Wednesday at 07:30 in the gym. Bring water, we start with mobility.", created_at: madridDateOffsetISO(-12) + "T08:10:00Z", read_at: now },
+    { id: "cm-1", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Welcome to Almina, Alexander. Your VO₂ max test is booked for Wednesday at 07:30 at the test centre. I will meet you there. Bring water and training clothes.", created_at: madridDateOffsetISO(-12) + "T08:10:00Z", read_at: now },
     { id: "cm-2", resident_id: OWNER_ID, sender_id: OWNER_ID, body: "Perfect, see you there. Could we look at my lower back as well?", created_at: madridDateOffsetISO(-12) + "T09:02:00Z", read_at: now },
     { id: "cm-3", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Great retest this week. Your new plan is in the app, and I added Mat Pilates on Friday for your back.", created_at: madridDateOffsetISO(-1) + "T17:40:00Z", read_at: null },
   ];
