@@ -68,19 +68,20 @@ function seed(): Record<string, Row[]> {
   const byId = new Map(classes.map((c) => [c.id, c]));
 
   const events: Row[] = [
-    { id: "e-opening", date: "2027-01-16", time: "09:00", title: "Owners Season Opening", venue: "Almina gardens", host: "Hosted by Almina Residences", capacity: 40, kind: "signature", description: "A sunrise session in the gardens and a private breakfast to open the year.", image: A("garden_h") },
+    { id: "e-heat", date: "2027-01-23", time: "17:00", title: "Heat & Cold Therapy", venue: "Almina spa", host: "Hosted by Almina Residences", capacity: 10, kind: "workshop", description: "Sauna, hammam and plunge pool in guided rounds.", image: A("sauna_w") },
     { id: "e-ski", date: "2027-02-12", time: "10:00", title: "The Ski Weekend", venue: "Two nights · Sierra Nevada", host: "Hosted by Almina Residences", capacity: 16, kind: "signature", description: "Two nights in Sierra Nevada: guided skiing, morning mobility and dinners together.", image: A("ski_w") },
-    { id: "e-brunch", date: "2027-03-13", time: "10:00", title: "Pilates & Brunch", venue: "Pilates studio and terrace", host: "Hosted by Almina Residences", capacity: 16, kind: "dining", description: "A Pilates class, then a long brunch together on the terrace.", image: A("brunch_w") },
-    { id: "e-bike", date: "2027-04-17", time: "08:30", title: "Road Bike Tour", venue: "Peñas Blancas climb", host: "Hosted by Almina Residences", capacity: 12, kind: "excursion", description: "A guided ride into the hills above Estepona, coffee at the top.", image: A("bike_w") },
-    { id: "e-dinner", date: "2027-05-21", time: "20:00", title: "Longevity Dinner", venue: "Almina terrace", host: "Hosted by Almina Residences", capacity: 24, kind: "dining", description: "A guest expert and a menu built around recovery and longevity.", image: A("dinner_w") },
-    { id: "e-padel", date: "2027-06-12", time: "18:00", title: "Padel Tournament", venue: "The owners’ cup", host: "Hosted by Almina Residences", capacity: 16, kind: "social", description: "Friendly doubles for every level, drinks at sunset.", image: A("padel_w") },
+    { id: "e-brunch", date: "2027-03-13", time: "10:00", title: "Pilates & Brunch", venue: "Pilates studio and terrace", host: "Hosted by Almina Residences", capacity: 16, kind: "dining", description: "A Pilates class, then a long brunch together on the terrace.", image: A("pilates_brunch_w") },
+    { id: "e-opening", date: "2027-04-17", time: "09:00", title: "Owners Season Opening", venue: "Almina gardens", host: "Hosted by Almina Residences", capacity: 40, kind: "signature", description: "A sunrise session in the gardens and a private breakfast to open the season.", image: A("garden_h") },
+    { id: "e-bike", date: "2027-05-15", time: "08:30", title: "Road Bike Tour", venue: "Peñas Blancas climb", host: "Hosted by Almina Residences", capacity: 12, kind: "excursion", description: "A guided ride into the hills above Estepona, coffee at the top.", image: A("bike_w") },
+    { id: "e-dinner", date: "2027-06-18", time: "20:00", title: "Longevity Dinner", venue: "Almina terrace", host: "Hosted by Almina Residences", capacity: 24, kind: "dining", description: "A guest expert and a menu built around recovery and longevity.", image: A("longevity_w") },
     { id: "e-getaway", date: "2027-07-09", time: "10:00", title: "Performance Getaway", venue: "Two nights · Andalusian hills", host: "Hosted by Almina Residences", capacity: 14, kind: "signature", description: "Two nights away: daily training, recovery and long dinners in the hills.", image: A("getaway_w") },
     { id: "e-golf", date: "2027-08-21", time: "07:30", title: "Golf Mobility Morning", venue: "On the course", host: "Hosted by Almina Residences", capacity: 12, kind: "workshop", description: "Mobility and rotation work on the course, before the first tee.", image: A("golf_w") },
     { id: "e-olive", date: "2027-09-25", time: "18:00", title: "Olive Oil Tasting", venue: "A family finca", host: "Hosted by Almina Residences", capacity: 20, kind: "dining", description: "A guided tasting among the olive trees, with bread and local produce.", image: A("olive_w") },
     { id: "e-mtb", date: "2027-10-16", time: "09:00", title: "Mountain Bike Tour", venue: "Sierra Bermeja", host: "Hosted by Almina Residences", capacity: 12, kind: "excursion", description: "Trails through the pines, with views down to the coast.", image: A("mtb_w") },
-    { id: "e-heat", date: "2027-11-20", time: "17:00", title: "Heat & Cold Therapy", venue: "Almina spa", host: "Hosted by Almina Residences", capacity: 10, kind: "workshop", description: "Sauna, hammam and plunge pool in guided rounds.", image: A("sauna_w") },
+    { id: "e-padel", date: "2027-11-13", time: "16:00", title: "Padel Tournament", venue: "The owners’ cup", host: "Hosted by Almina Residences", capacity: 16, kind: "social", description: "Friendly doubles for every level, drinks at sunset.", image: A("padel_w") },
     { id: "e-xmas", date: "2027-12-18", time: "19:30", title: "Christmas Gathering", venue: "Almina lounge", host: "Hosted by Almina Residences", capacity: 60, kind: "signature", description: "An evening with every owner to close the year together.", image: A("christmas_w") },
   ];
+
 
 
   const bookings: Row[] = [];

@@ -18,6 +18,7 @@ export default function EventsPage() {
       <div>
         <div className="oa-eyebrow">Owners only</div>
         <h1 className="oa-h1">Events</h1>
+        <p className="oa-sub" style={{ marginTop: 6 }}>Four signature events a year, one each season. Guests welcome.</p>
       </div>
       {list.length === 0 && (
         <div className="oa-card oa-empty">
@@ -30,8 +31,9 @@ export default function EventsPage() {
           const mine = rsvps.find((r) => r.event_id === e.id);
           const left = Math.max(e.capacity - (counts[e.id] ?? (mine ? 1 : 0)), 0);
           return (
-            <article key={e.id} className="oa-card oa-ev">
+            <article key={e.id} className={`oa-card oa-ev${e.kind === "signature" ? " oa-sig" : ""}`}>
               <div className="oa-ph">
+                {e.kind === "signature" && <span className="oa-sig-tag">Signature</span>}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img loading="lazy" decoding="async" src={eventImage(e)} alt="" />
               </div>
@@ -39,6 +41,7 @@ export default function EventsPage() {
                 <div className="oa-eyebrow">{eventWhen(e)}</div>
                 <h2 className="oa-h2">{e.title}</h2>
                 <div className="oa-desc">{e.description}</div>
+                {e.kind === "signature" && <div className="oa-sig-guests">Guests welcome · bring your partner or friends</div>}
                 <div className="oa-row">
                   <span className="oa-meta">{e.venue} · {left} seats left</span>
                   {mine ? (
