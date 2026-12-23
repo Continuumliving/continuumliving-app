@@ -53,24 +53,24 @@ function seed(): Record<string, Row[]> {
   const CIRCUIT = "Intervals on bike, rower and kettlebells. Fitness you feel on the golf course and the beach.";
   const classes: Row[] = [
     cls("c-mon-am", 1, "07:30", "Strength & Power", "Gym", "high", A("gym_h"), STRENGTH, "Push"),
-    cls("c-mon-pm", 1, "18:30", "Mat Pilates & Core", "Pilates studio", "low", A("studio2"), PILATES, "Restore"),
-    cls("c-tue-am", 2, "07:30", "Pilates & Mobility", "Pilates studio", "low", A("studio1"), MOBILITY, "Restore"),
-    cls("c-tue-pm", 2, "18:30", "Conditioning Circuit", "Gym", "high", A("gym"), CIRCUIT, "Push"),
+    cls("c-mon-pm", 1, "18:30", "Mat Pilates & Core", "Pilates studio", "low", A("studio2_w"), PILATES, "Restore"),
+    cls("c-tue-am", 2, "07:30", "Pilates & Mobility", "Pilates studio", "low", A("studio1_w"), MOBILITY, "Restore"),
+    cls("c-tue-pm", 2, "18:30", "Conditioning Circuit", "Gym", "high", A("gym_w"), CIRCUIT, "Push"),
     cls("c-wed-am", 3, "07:30", "Strength & Power", "Gym", "high", A("gym_h"), STRENGTH, "Push"),
-    cls("c-wed-pm", 3, "19:00", "Mat Pilates & Core", "Pilates studio", "low", A("studio2"), PILATES, "Restore"),
-    cls("c-thu-am", 4, "07:30", "Pilates & Mobility", "Pilates studio", "low", A("studio1"), MOBILITY, "Restore"),
+    cls("c-wed-pm", 3, "19:00", "Mat Pilates & Core", "Pilates studio", "low", A("studio2_w"), PILATES, "Restore"),
+    cls("c-thu-am", 4, "07:30", "Pilates & Mobility", "Pilates studio", "low", A("studio1_w"), MOBILITY, "Restore"),
     cls("c-thu-pm", 4, "18:30", "Strength & Power", "Gym", "high", A("gym_h"), STRENGTH, "Push"),
-    cls("c-fri-am", 5, "07:30", "Conditioning Circuit", "Gym", "high", A("gym"), CIRCUIT, "Push"),
-    cls("c-fri-pm", 5, "18:30", "Mat Pilates & Core", "Pilates studio", "low", A("studio2"), PILATES, "Restore"),
+    cls("c-fri-am", 5, "07:30", "Conditioning Circuit", "Gym", "high", A("gym_w"), CIRCUIT, "Push"),
+    cls("c-fri-pm", 5, "18:30", "Mat Pilates & Core", "Pilates studio", "low", A("studio2_w"), PILATES, "Restore"),
     cls("c-sat-am", 6, "08:30", "Trail Run", "Sierra Bermeja", "high", A("trail"), "A guided trail run above Estepona, at your own pace, coffee after.", "Explore"),
-    cls("c-sun-am", 7, "10:00", "Pilates & Mobility", "Pilates studio", "low", A("studio1"), MOBILITY, "Restore"),
+    cls("c-sun-am", 7, "10:00", "Pilates & Mobility", "Pilates studio", "low", A("studio1_w"), MOBILITY, "Restore"),
   ];
   const byId = new Map(classes.map((c) => [c.id, c]));
 
   const events: Row[] = [
     { id: "e-opening", date: madridDateOffsetISO(9), time: "09:00", title: "Season Opening", venue: "Almina gardens", host: "Hosted by Almina Residences", capacity: 40, kind: "signature", description: "A sunrise session in the gardens, followed by a private breakfast in the Almina lounge.", image: A("garden_h") },
     { id: "e-hike", date: madridDateOffsetISO(16), time: "08:00", title: "Sunrise Hike", venue: "Sierra Bermeja", host: "Hosted by Almina Residences", capacity: 20, kind: "excursion", description: "Owners together, above Estepona. A guided hike at sunrise, breakfast with a view of the coast.", image: A("trail") },
-    { id: "e-breath", date: madridDateOffsetISO(27), time: "18:30", title: "Breathwork & Recovery", venue: "Almina spa", host: "Hosted by Almina Residences", capacity: 10, kind: "workshop", description: "Guided breathwork, then sauna, hammam and plunge pool in timed rounds, led by your coach.", image: A("hammam") },
+    { id: "e-breath", date: madridDateOffsetISO(27), time: "18:30", title: "Breathwork & Recovery", venue: "Almina spa", host: "Hosted by Almina Residences", capacity: 10, kind: "workshop", description: "Guided breathwork, then sauna, hammam and plunge pool in timed rounds, led by your coach.", image: A("spa_pool_h") },
     { id: "e-dinner", date: madridDateOffsetISO(44), time: "19:30", title: "Longevity Dinner", venue: "Almina lounge", host: "Hosted by Almina Residences", capacity: 24, kind: "dining", description: "The season's results, a guest expert and a menu built around recovery.", image: A("lounge_garden") },
   ];
 
