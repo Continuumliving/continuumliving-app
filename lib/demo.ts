@@ -69,9 +69,10 @@ function seed(): Record<string, Row[]> {
 
   const events: Row[] = [
     { id: "e-opening", date: madridDateOffsetISO(9), time: "09:00", title: "Season Opening", venue: "Almina gardens", host: "Hosted by Almina Residences", capacity: 40, kind: "signature", description: "A sunrise session in the gardens, followed by a private breakfast in the Almina lounge.", image: A("garden_h") },
-    { id: "e-hike", date: madridDateOffsetISO(16), time: "08:00", title: "Sunrise Hike", venue: "Sierra Bermeja", host: "Hosted by Almina Residences", capacity: 20, kind: "excursion", description: "Owners together, above Estepona. A guided hike at sunrise, breakfast with a view of the coast.", image: A("trail") },
+    { id: "e-hike", date: madridDateOffsetISO(16), time: "08:00", title: "Sunrise Hike", venue: "Sierra Bermeja", host: "Hosted by Almina Residences", capacity: 20, kind: "excursion", description: "Owners together, above Estepona. A guided hike at sunrise, breakfast with a view of the coast.", image: A("hike_w") },
     { id: "e-breath", date: madridDateOffsetISO(27), time: "18:30", title: "Breathwork & Recovery", venue: "Almina spa", host: "Hosted by Almina Residences", capacity: 10, kind: "workshop", description: "Guided breathwork, then sauna, hammam and plunge pool in timed rounds, led by your coach.", image: A("spa_pool_h") },
-    { id: "e-dinner", date: madridDateOffsetISO(44), time: "19:30", title: "Longevity Dinner", venue: "Almina lounge", host: "Hosted by Almina Residences", capacity: 24, kind: "dining", description: "The season's results, a guest expert and a menu built around recovery.", image: A("lounge_garden") },
+    { id: "e-bike", date: madridDateOffsetISO(36), time: "08:30", title: "Road Bike Tour", venue: "Peñas Blancas climb", host: "Hosted by Almina Residences", capacity: 12, kind: "excursion", description: "A guided ride from Almina into the hills above Estepona, with coffee at the top and the coast below.", image: A("bike_w") },
+    { id: "e-dinner", date: madridDateOffsetISO(44), time: "19:30", title: "Longevity Dinner", venue: "Almina terrace", host: "Hosted by Almina Residences", capacity: 24, kind: "dining", description: "The season's results, a guest expert and a menu built around recovery.", image: A("dinner_w") },
   ];
 
   const bookings: Row[] = [];
@@ -227,7 +228,7 @@ function rpc(name: string, args: Record<string, any> = {}): Promise<{ data: any;
       break;
     }
     case "event_rsvp_counts":
-      data = d.events.map((e, i) => ({ event_id: e.id, n: Math.min(e.capacity, 6 + i * 3 + d.event_rsvps.filter((r) => r.event_id === e.id).length) }));
+      data = d.events.map((e, i) => ({ event_id: e.id, n: Math.min(e.capacity - 1, Math.round(e.capacity * [0.2, 0.45, 0.5, 0.4, 0.6][i % 5]) + d.event_rsvps.filter((r) => r.event_id === e.id).length) }));
       break;
     case "my_health_profile":
       data = [{ resident_id: OWNER_ID, consent_at: "2026-10-02T10:00:00Z", goal: "Stronger and leaner, and a pain-free golf season.", intake_date: "2026-10-02", next_review: madridDateOffsetISO(20), coach_notes: null }];
