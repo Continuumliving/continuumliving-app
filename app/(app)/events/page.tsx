@@ -18,7 +18,7 @@ export default function EventsPage() {
       <div>
         <div className="oa-eyebrow">Owners only</div>
         <h1 className="oa-h1">Events</h1>
-        <p className="oa-sub" style={{ marginTop: 6 }}>Four signature events a year, one each season. Guests welcome.</p>
+        <p className="oa-sub" style={{ marginTop: 6 }}>The owners’ season, September to August. Four signature events, one each quarter. Guests welcome.</p>
       </div>
       {list.length === 0 && (
         <div className="oa-card oa-empty">
