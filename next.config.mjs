@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Almina demo: keep the Vercel preview toolbar out of the app, so
+  // Design Hills demo: keep the Vercel preview toolbar out of the app, so
   // visitors only see the owners' app itself.
   async headers() {
     return [

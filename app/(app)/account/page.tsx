@@ -52,7 +52,7 @@ export default function AccountPage() {
       <div className="oa-dark oa-member">
         <LogoMark className="oa-wm" />
         <div className="oa-eyebrow g" style={{ position: "relative" }}>Membership</div>
-        <div style={{ fontFamily: "var(--serif)", fontSize: 25, marginTop: 8, position: "relative" }}>The Almina Standard</div>
+        <div style={{ fontFamily: "var(--serif)", fontSize: 25, marginTop: 8, position: "relative" }}>The Sierra Blanca Standard</div>
         <div style={{ fontSize: 14, color: "#cfcac0", marginTop: 6, position: "relative" }}>Included with your residence</div>
         <div className="oa-row" style={{ marginTop: 16, position: "relative", fontSize: 13, color: "#cfcac0" }}>
           <span>Member since {since}</span><span style={{ color: "var(--gold)" }}>Valid until {until}</span>
@@ -113,7 +113,7 @@ export default function AccountPage() {
         {profile.role === "admin" && <Link className="oa-kv" href="/admin"><span>Coach & admin</span><span style={{ color: "var(--gold-d)" }}>Open admin panel ›</span></Link>}
       </div>
       <div style={{ alignSelf: "center", minWidth: 200 }}><SignOutButton /></div>
-      <div className="oa-footnote">Almina Residences · Programme by Continuum Living</div>
+      <div className="oa-footnote">Design Hills by Sierra Blanca Estates · Concept by Continuum Living</div>
     </main>
   );
 }

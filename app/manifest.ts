@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Almina Residences · Owners",
-    short_name: "Almina",
+    name: "Design Hills · Owners",
+    short_name: "Design Hills",
     description:
-      "Classes, events, your coach and your personal health brief, for owners at Almina Residences.",
+      "Classes, events, your coach and your personal health brief, for owners at Design Hills.",
     display: "standalone",
     orientation: "portrait",
     start_url: "/today",

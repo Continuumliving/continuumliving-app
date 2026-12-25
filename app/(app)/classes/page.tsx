@@ -94,7 +94,7 @@ export default function ClassesPage() {
 
       <Link href="/coach" className="oa-card oa-slim">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img loading="lazy" decoding="async" src="/img/almina/treatment.webp" alt="" />
+        <img loading="lazy" decoding="async" src="/img/dh/spa.webp" alt="" />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="oa-meta">On request · Studio or residence</div>
           <div style={{ fontSize: 17, fontWeight: 500, marginTop: 3 }}>Private 1:1 Session</div>

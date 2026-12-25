@@ -61,7 +61,7 @@ export async function ensureMyProfile(
   const md = (user.user_metadata ?? {}) as Record<string, unknown>;
   const devRaw = typeof md.development === "string" ? md.development : "";
   const development: Development =
-    devRaw === "almina" || devRaw === "alcantara" ? devRaw : "almina";
+    devRaw === "designhills" || devRaw === "alcantara" ? devRaw : "designhills";
   const derivedFirst = firstNameFromMetadata(md, user.email);
   const metadataLast =
     typeof md.last_name === "string" ? md.last_name.trim() : "";

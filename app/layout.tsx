@@ -1,14 +1,15 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
-  title: "Almina Residences · Owners",
+  title: "Design Hills · Owners",
   description:
-    "Classes, events, your coach and your personal health brief, for owners at Almina Residences.",
-  applicationName: "Almina",
+    "Classes, events, your coach and your personal health brief, for owners at Design Hills.",
+  robots: { index: false, follow: false },
+  applicationName: "Design Hills",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Almina",
+    title: "Design Hills",
     statusBarStyle: "default",
   },
   formatDetection: {

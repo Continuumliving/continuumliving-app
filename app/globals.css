@@ -1293,10 +1293,10 @@ body { overscroll-behavior-y: none; }
 .oa-skel .sk-card { border-radius: 22px; }
 @keyframes oaShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-/* Almina demo: developer brand on top */
+/* Design Hills demo: developer brand on top */
 .dev-brand { text-align: center; padding: calc(env(safe-area-inset-top, 0px) + 14px) 0 4px; background: transparent; }
 .dev-brand + .oa, .dev-brand + main { padding-top: 10px; }
-.dev-brand .a { font-family: var(--serif); font-size: 17px; letter-spacing: .42em; padding-left: .42em; color: #1b2230; }
+.dev-brand .a { font-family: var(--serif); font-size: 17px; letter-spacing: .34em; padding-left: .34em; color: #1b2230; }
 .dev-brand .b { font-size: 7.5px; letter-spacing: .34em; padding-left: .34em; color: #b0905a; margin-top: 3px; }
 
 /* Signature events */

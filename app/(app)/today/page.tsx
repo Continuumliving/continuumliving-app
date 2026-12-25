@@ -70,7 +70,7 @@ export default function HomePage() {
       ) : (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src="/img/almina/gym_h.webp" alt="" />
+          <img fetchPriority="high" decoding="async" src="/img/dh/gym_marble.webp" alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">This week</div>
@@ -125,7 +125,7 @@ export default function HomePage() {
         </Link>
       )}
 
-      <div className="oa-footnote">Almina Residences · Edelburg Development · Programme by Continuum Living</div>
+      <div className="oa-footnote">Design Hills by Sierra Blanca Estates · Concept by Continuum Living</div>
     </main>
   );
 }

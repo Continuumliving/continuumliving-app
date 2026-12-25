@@ -11,7 +11,7 @@ export function SignOutButton() {
   const [busy, setBusy] = useState(false);
 
   async function signOut() {
-    if (!window.confirm("Sign out of Almina?")) return;
+    if (!window.confirm("Sign out of Design Hills?")) return;
     setBusy(true);
     try {
       const supabase = getBrowserClient();
