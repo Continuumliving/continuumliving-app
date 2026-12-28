@@ -3,7 +3,7 @@
 import { useActions } from "@/components/oa/useActions";
 import { useEventCounts, useEvents, useRsvps } from "@/lib/data-context";
 import { todayMadridISO } from "@/lib/dates";
-import { eventImage, eventWhen } from "@/lib/owners";
+import { eventImage, imageRatio, eventWhen } from "@/lib/owners";
 
 export default function EventsPage() {
   const events = useEvents();
@@ -17,8 +17,8 @@ export default function EventsPage() {
     <main className="oa">
       <div>
         <div className="oa-eyebrow">Owners only</div>
-        <h1 className="oa-h1">Sport events</h1>
-        <p className="oa-sub" style={{ marginTop: 6 }}>One sport event a month, with your neighbours. Guests are welcome at the four signature events.</p>
+        <h1 className="oa-h1">Events</h1>
+        <p className="oa-sub" style={{ marginTop: 6 }}>One event a month, with your neighbours. Guests are welcome at the four signature events.</p>
       </div>
       {list.length === 0 && (
         <div className="oa-card oa-empty">
@@ -32,7 +32,7 @@ export default function EventsPage() {
           const left = Math.max(e.capacity - (counts[e.id] ?? (mine ? 1 : 0)), 0);
           return (
             <article key={e.id} className={`oa-card oa-ev${e.kind === "signature" ? " oa-sig" : ""}`}>
-              <div className="oa-ph">
+              <div className="oa-ph" style={{ aspectRatio: imageRatio(eventImage(e)) }}>
                 {e.kind === "signature" && <span className="oa-sig-tag">Signature</span>}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img loading="lazy" decoding="async" src={eventImage(e)} alt="" />

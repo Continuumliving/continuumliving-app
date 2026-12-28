@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useActions } from "@/components/oa/useActions";
 import { useBookings, useClassCounts, useClasses } from "@/lib/data-context";
-import { classCategory, classImage, countKey, nextSevenDays } from "@/lib/owners";
+import { classCategory, classImage, imageRatio, countKey, nextSevenDays } from "@/lib/owners";
 
 function nowHM(): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
@@ -62,7 +62,7 @@ export default function ClassesPage() {
           const hi = c.intensity === "high";
           return (
             <article key={c.id} className="oa-card oa-cls">
-              <div className="oa-ph">
+              <div className="oa-ph" style={{ aspectRatio: imageRatio(classImage(c)) }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img loading="lazy" decoding="async" src={classImage(c)} alt="" />
                 <span className={`oa-tag ${hi ? "hi" : "lo"}`}>{hi ? "HIGH" : "LOW"}</span>

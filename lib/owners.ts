@@ -32,6 +32,30 @@ export function imageSrc(key: string | null | undefined, title = ""): string {
   return "/img/gymv.webp";
 }
 
+/** Width / height of the Tyrian photos, so every card keeps the photo in its own format. */
+const RATIO: Record<string, number> = {
+  "/img/tyrian/c-coast.webp": 1.413,
+  "/img/tyrian/c-gym.webp": 1.778,
+  "/img/tyrian/c-lower.webp": 1.0,
+  "/img/tyrian/c-pilates.webp": 0.8,
+  "/img/tyrian/c-terrace.webp": 1.702,
+  "/img/tyrian/c-upper.webp": 1.778,
+  "/img/tyrian/coast-full.webp": 1.172,
+  "/img/tyrian/e-brunch.webp": 0.8,
+  "/img/tyrian/e-cinema.webp": 1.778,
+  "/img/tyrian/e-heat.webp": 0.8,
+  "/img/tyrian/e-lounge.webp": 0.8,
+  "/img/tyrian/e-pool.webp": 1.821,
+  "/img/tyrian/e-row.webp": 0.8,
+  "/img/tyrian/e-run.webp": 0.8,
+  "/img/tyrian/e-water.webp": 0.8,
+  "/img/tyrian/getaway_w.webp": 2.0,
+  "/img/tyrian/golf_w.webp": 2.0,
+  "/img/tyrian/road.webp": 1.778,
+  "/img/tyrian/ski_w.webp": 2.0,
+};
+export const imageRatio = (src: string): number => RATIO[src] ?? 1.5;
+
 export const classImage = (c: ClassRow) => imageSrc(c.image, `${c.title} ${c.venue}`);
 export const eventImage = (e: EventRow) => imageSrc(e.image, `${e.title} ${e.venue}`);
 

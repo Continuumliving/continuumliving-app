@@ -1099,7 +1099,7 @@ body { background: var(--paper); }
 .oa-day[aria-pressed="true"] .d { color: var(--gold); }
 .oa-day.empty { opacity: .45; }
 .oa-cls { overflow: hidden; }
-.oa-ph { height: 218px; position: relative; background: var(--navy); }
+.oa-ph { position: relative; background: var(--navy); }
 .oa-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .oa-tag { position: absolute; left: 14px; top: 14px; font-size: 11px; letter-spacing: .14em; padding: 5px 10px; border-radius: 999px; font-weight: 500; }
 .oa-tag.hi { background: var(--gold); color: var(--navy); }
@@ -1306,9 +1306,9 @@ body { overscroll-behavior-y: none; }
 .oa-sig-guests { font-size: 12.5px; color: #9a7a44; margin-top: 8px; letter-spacing: .02em; }
 
 /* Tyrian: Health Brief */
-.ty-fit { position: relative; border-radius: 26px; overflow: hidden; color: #fff; aspect-ratio: 358 / 340; background: var(--navy); }
+.ty-fit { position: relative; border-radius: 26px; overflow: hidden; color: #fff; aspect-ratio: 1572 / 1342; background: var(--navy); }
 .ty-fit img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ty-fit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,20,38,.62) 0%, rgba(14,20,38,.2) 48%, rgba(14,20,38,.6) 100%); }
+.ty-fit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,20,38,.62) 0%, rgba(14,20,38,.2) 48%, rgba(14,20,38,.82) 100%); }
 .ty-fit .t { position: absolute; z-index: 2; left: 22px; top: 20px; font-size: 14px; }
 .ty-fit .t b { display: block; font-family: var(--serif); font-weight: 500; font-size: 54px; line-height: 1.05; font-feature-settings: "lnum"; }
 .ty-fit .t .u { color: #f0d49c; }
@@ -1318,3 +1318,13 @@ body { overscroll-behavior-y: none; }
 .ty-three span { display: block; font-size: 13px; color: var(--mute); }
 .ty-three b { display: block; font-weight: 500; font-size: 16px; margin-top: 2px; }
 .oa-pill.solid, .oa-day[aria-pressed="true"] { background: var(--navy); }
+
+/* Tyrian: next class, photo in full with the text underneath */
+.oa-hero { height: auto; }
+.oa-hero img { height: auto; max-height: 300px; }
+.oa-hero .oa-shade { display: none; }
+.oa-hero .txt { position: static; padding: 16px 20px 18px; }
+/* Tyrian: photos keep their own format, never a fixed strip */
+.oa-cls .oa-ph, .oa-ev .oa-ph { height: auto; width: 100%; }
+.ty-fit::after { background: linear-gradient(180deg, rgba(14,20,38,.78) 0%, rgba(14,20,38,.42) 40%, rgba(14,20,38,.25) 58%, rgba(14,20,38,.85) 100%); }
+.oa-day[aria-pressed="true"] { background: var(--navy) !important; }

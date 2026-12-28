@@ -14,26 +14,26 @@ const VO2 = [41.8, 42.4, 43.2, 44.1];
 /** VO₂ max, month by month, over a photo of the coast. */
 function FitnessCard() {
   const ms = thisMonthStart();
-  const pts = VO2.map((v, i) => [40 + i * 93, 238 - ((v - 41.8) / 2.3) * 96]);
+  const pts = VO2.map((v, i) => [40 + i * 93, 212 - ((v - 41.8) / 2.3) * 92]);
   let d = `M${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) d += ` C${pts[i - 1][0] + 42} ${pts[i - 1][1]} ${pts[i][0] - 42} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
   return (
     <article className="ty-fit">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img fetchPriority="high" decoding="async" src="/img/tyrian/sea.webp" alt="" />
+      <img fetchPriority="high" decoding="async" src="/img/tyrian/coast-full.webp" alt="" />
       <div className="t">
         <div>Your fitness, VO₂ max</div>
         <b>44.1</b>
         <div className="u">+2.3 since your first test</div>
       </div>
-      <svg viewBox="0 0 358 300" role="img" aria-label="VO₂ max from 41.8 to 44.1 in four months">
+      <svg viewBox="0 0 358 270" role="img" aria-label="VO₂ max from 41.8 to 44.1 in four months">
         <defs><linearGradient id="ty-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".32" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient></defs>
-        <path d={`${d} L${pts[3][0]} 300 L${pts[0][0]} 300Z`} fill="url(#ty-g)" />
+        <path d={`${d} L${pts[3][0]} 270 L${pts[0][0]} 270Z`} fill="url(#ty-g)" />
         <path d={d} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
         {pts.map(([x, y], i) => (
           <g key={i}>
             <circle cx={x} cy={y} r={i === 3 ? 6.5 : 4.5} fill={i === 3 ? "#c09a55" : "#16203a"} stroke="#fff" strokeWidth="2" />
-            <text x={x} y={286} fill="#fff" fontSize="13" textAnchor="middle">{monthLabel(addMonthsISO(ms, i - 3)).slice(0, 3)}</text>
+            <text x={x} y={256} fill="#fff" fontSize="13" textAnchor="middle">{monthLabel(addMonthsISO(ms, i - 3)).slice(0, 3)}</text>
           </g>
         ))}
       </svg>
