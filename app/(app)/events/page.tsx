@@ -5,13 +5,13 @@ import { Sheet } from "@/components/oa/Sheet";
 import { useActions } from "@/components/oa/useActions";
 import { useEventCounts, useEvents, useRsvps } from "@/lib/data-context";
 import { todayMadridISO } from "@/lib/dates";
-import { eventImage, gridPhoto, sheetPhoto } from "@/lib/owners";
+import { eventImage } from "@/lib/owners";
 import type { EventRow } from "@/lib/types";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const day = (e: EventRow) => `${Number(e.date.slice(8))} ${MON[Number(e.date.slice(5, 7)) - 1]}`;
 
-/** The year at a glance: twelve identical cards, two in a row. */
+/** The year at a glance: twelve identical wide cards, one below the other. */
 export default function EventsPage() {
   const events = useEvents();
   const rsvps = useRsvps();
@@ -43,14 +43,17 @@ export default function EventsPage() {
         {list.map((e) => (
           <button key={e.id} className="ty-ev" onClick={() => setOpen(e.id)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img decoding="async" src={gridPhoto(eventImage(e))} alt="" />
-            <span className="d">{day(e)}{mine(e) ? " · You are going" : ""}</span>
-            <span className="n">{e.title}</span>
+            <img decoding="sync" src={eventImage(e)} alt="" />
+            <span className="b">
+              <span className="d">{day(e)} · {e.time}</span>
+              <span className="n">{e.title}</span>
+              <span className="p">{e.venue} · {mine(e) ? "You are going" : `${left(e)} places left`}</span>
+            </span>
           </button>
         ))}
       </div>
       {sel && (
-        <Sheet image={sheetPhoto(eventImage(sel))} onClose={close}>
+        <Sheet image={eventImage(sel)} onClose={close}>
           <div className="oa-eyebrow">{day(sel)} · {sel.time}</div>
           <h2>{sel.title}</h2>
           <p>{sel.description}</p>

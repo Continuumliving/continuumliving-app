@@ -14,7 +14,7 @@ type Row = Record<string, any>;
 
 const OWNER_ID = "demo-owner";
 const COACH_ID = "demo-coach";
-const A = (n: string) => `/img/tyrian/${n}-54.webp`;
+const A = (n: string) => `/img/tyrian/${n}-43.webp`;
 
 function isoWeekday(iso: string): number {
   const [y, m, d] = iso.split("-").map(Number);
@@ -68,7 +68,7 @@ function seed(): Record<string, Row[]> {
     { id: "e-road", date: "2028-03-18", time: "08:30", title: "Road Bike Tour", venue: "Ronda road", host: "Continuum Living", capacity: 12, kind: "excursion", description: "A guided ride into the hills, with coffee at the top.", image: A("road") },
     { id: "e-sound", date: "2028-05-19", time: "20:00", title: "Floating Sound Bath", venue: "Indoor pool", host: "Continuum Living", capacity: 12, kind: "workshop", description: "You lie on a floating mat in the warm pool, while live singing bowls fill the room.", image: A("water") },
     { id: "e-challenge", date: "2028-06-17", time: "10:00", title: "Gym Challenge Day", venue: "Gym", host: "Continuum Living", capacity: 20, kind: "signature", description: "Six stations, small teams and a coach at every step. Bring a friend, finish together.", image: A("challenge") },
-    { id: "e-numbers", date: "2028-07-14", time: "19:00", title: "Know Your Numbers", venue: "Lobby lounge", host: "Continuum Living", capacity: 20, kind: "workshop", description: "A relaxed evening with your coach: what VO₂ max, heart rate and muscle mass say about how you age.", image: A("lobby") },
+    { id: "e-longevity", date: "2028-07-14", time: "19:00", title: "Longevity Workshop", venue: "Lobby lounge", host: "Continuum Living", capacity: 20, kind: "workshop", description: "A relaxed evening with your coach: what VO₂ max, heart rate and muscle mass say about how you age.", image: A("lobby") },
     { id: "e-golf", date: "2028-04-08", time: "10:00", title: "Golf Mobility Morning", venue: "Golf simulator", host: "Continuum Living", capacity: 8, kind: "workshop", description: "Hip and back mobility for a freer swing, then straight into the simulator to feel the difference.", image: A("golfsim") },
   ];
 

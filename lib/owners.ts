@@ -105,6 +105,3 @@ export function initials(first: string, last: string): string {
   return `${(first || "").charAt(0)}${(last || "").charAt(0)}`.toUpperCase() || "C";
 }
 
-/** Every place in the app has one fixed photo format: 4:5 in the events grid, square in the detail sheet. */
-export const gridPhoto = (src: string): string => src.replace("-54.webp", "-45.webp");
-export const sheetPhoto = (src: string): string => src.replace("-54.webp", "-11.webp");

@@ -70,7 +70,7 @@ export default function HomePage() {
       ) : (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src="/img/tyrian/terrace-54.webp" alt="" />
+          <img fetchPriority="high" decoding="async" src="/img/tyrian/terrace-43.webp" alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">This week</div>

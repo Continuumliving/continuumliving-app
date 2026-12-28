@@ -1319,9 +1319,9 @@ body { overscroll-behavior-y: none; }
 .toast { background: #fffdf9; color: var(--ink); border: 0; box-shadow: 0 10px 30px -10px rgba(60,45,30,.4); }
 .oa-card, .oa-bubble { box-shadow: 0 10px 28px -20px rgba(80,60,40,.45); }
 
-/* every photo has the same format: 5 to 4 */
+/* every photo has the same format: 4 to 3 */
 .oa-hero, .oa a.oa-hero { height: auto; background: var(--card); color: var(--ink); border-radius: 22px; box-shadow: 0 10px 28px -20px rgba(80,60,40,.45); }
-.oa-hero img { height: auto; aspect-ratio: 5 / 4; }
+.oa-hero img { height: auto; aspect-ratio: 4 / 3; }
 .oa-hero .oa-shade { display: none; }
 .oa-hero .txt { position: static; padding: 16px 18px 18px; }
 .oa-hero .t { font-family: var(--serif); font-size: 28px; line-height: 1.1; }
@@ -1342,18 +1342,20 @@ body { overscroll-behavior-y: none; }
 .ty-btn.big { width: 100%; padding: 15px 0; font-size: 16px; margin-top: 20px; background: var(--navy); border-color: var(--navy); color: #f7f2ea; }
 .ty-btn.big.on { background: var(--stone-p); border-color: var(--stone-p); color: var(--ink); }
 
-/* events: twelve identical cards */
-.ty-year { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 14px; margin-top: 4px; }
-.oa .ty-ev { display: flex; flex-direction: column; min-width: 0; }
-.ty-ev img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; display: block; margin-bottom: 10px; }
-.ty-ev .d { font-size: 12.5px; color: var(--gold-d); }
-.ty-ev .n { font-family: var(--serif); font-size: min(17.6px, 4.38vw); letter-spacing: -.012em; line-height: 1.15; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+/* events: twelve identical wide cards, one below the other */
+.ty-year { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
+.oa .ty-ev { display: block; width: 100%; background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: 0 10px 28px -20px rgba(80,60,40,.45); }
+.ty-ev img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.ty-ev .b { display: flex; flex-direction: column; gap: 3px; padding: 15px 18px 18px; }
+.ty-ev .d { font-size: 13.5px; color: var(--gold-d); }
+.ty-ev .n { font-family: var(--serif); font-size: 27px; line-height: 1.1; font-weight: 500; }
+.ty-ev .p { font-size: 13.5px; color: var(--mute); }
 
 /* detail sheet */
 .ty-sheet { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; color: var(--ink); }
 .ty-scrim { position: absolute; inset: 0; background: rgba(50,40,30,.4); animation: oaFade .25s ease; }
 .ty-panel { position: relative; width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto; background: var(--card); border-radius: 26px 26px 0 0; animation: oaUp .32s cubic-bezier(.2,.8,.2,1); }
-.ty-panel img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+.ty-panel img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .ty-in { position: sticky; bottom: 0; z-index: 1; background: var(--card); border-radius: 0; padding: 22px 22px calc(24px + env(safe-area-inset-bottom, 0px)); }
 .ty-in h2 { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.05; margin: 6px 0 0; }
 .ty-in p { font-size: 16px; line-height: 1.5; color: var(--soft); margin: 10px 0 0; }
@@ -1368,7 +1370,7 @@ body { overscroll-behavior-y: none; }
 .ty-fit b { display: block; font-family: var(--serif); font-weight: 500; font-size: 50px; line-height: 1; }
 .ty-fit .u { font-size: 14px; color: var(--gold-d); padding-bottom: 5px; }
 .ty-fit .g { position: relative; }
-.ty-fit img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; display: block; }
+.ty-fit img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .ty-fit .g::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(60,45,30,.05) 30%, rgba(50,38,26,.62) 100%); }
 .ty-fit svg { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; }
 .ty-fit svg text { font-family: var(--sans); }
@@ -1377,7 +1379,7 @@ body { overscroll-behavior-y: none; }
 .ty-three b { display: block; font-weight: 500; font-size: 16px; margin-top: 2px; }
 .ty-week { padding: 2px 14px; }
 .ty-row { padding: 8px 0; }
-.ty-open img { width: 85px; height: 68px; }
+.ty-open img { width: 88px; height: 66px; }
 .ty-txt { gap: 1px; }
 .ty-txt .n { font-size: 19px; line-height: 1.02; }
 .oa .ty-btn:not(.big) { width: 72px; padding: 8px 0; }
