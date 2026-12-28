@@ -58,7 +58,7 @@ export default function ClassesPage() {
   return (
     <main className="oa">
       <div>
-        <h1 className="oa-h1">Your week</h1>
+        <h1 className="oa-h1">Your longevity week</h1>
         <p className="oa-sub" style={{ marginTop: 6 }}>One class a day, and a run on Sunday.</p>
       </div>
       <div className="oa-card ty-week">
