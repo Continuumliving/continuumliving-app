@@ -14,7 +14,7 @@ type Row = Record<string, any>;
 
 const OWNER_ID = "demo-owner";
 const COACH_ID = "demo-coach";
-const A = (n: string) => `/img/tyrian/${n}.webp`;
+const A = (n: string) => `/img/tyrian/${n}-54.webp`;
 
 function isoWeekday(iso: string): number {
   const [y, m, d] = iso.split("-").map(Number);
@@ -48,28 +48,28 @@ function seed(): Record<string, Row[]> {
     id, day, time, title, venue, intensity, coach: "Tomash Marko", duration_min: 50, description, active: true, capacity: 6, image, category,
   });
   const classes: Row[] = [
-    cls("c-mon", 1, "08:30", "Conditioning", "Gym", "high", A("c-gym"), "Intervals and steady work on the rower, bike and treadmill. Trains the heart and raises VO₂ max.", "Heart"),
-    cls("c-tue", 2, "08:30", "Strength, lower body", "Gym", "high", A("c-lower"), "Squats, lunges and step-ups. Strong legs keep you active and steady on your feet.", "Strength"),
-    cls("c-wed", 3, "08:30", "Yoga", "Garden terrace", "low", A("c-terrace"), "Mobility, balance and breathing. The recovery day of the week.", "Mobility"),
-    cls("c-thu", 4, "08:30", "Strength, upper body", "Gym", "high", A("c-upper"), "Pushing, pulling and carrying. For the back, shoulders and grip.", "Strength"),
-    cls("c-fri", 5, "08:30", "Pilates", "Pilates studio", "low", A("c-pilates"), "Slow, controlled work for the core, the spine and posture.", "Core"),
-    { ...cls("c-sun", 7, "09:30", "Social Run", "Along the coast", "low", A("c-coast"), "Run or walk at an easy pace, with your neighbours and guests. We start and end at Tyrian, with time for coffee.", "Together"), capacity: 20, duration_min: 45 },
+    cls("c-mon", 1, "08:30", "Conditioning", "Gym", "high", A("runner"), "Intervals and steady work on the rower, bike and treadmill. Trains the heart and raises VO₂ max.", "Heart"),
+    cls("c-tue", 2, "08:30", "Strength, lower body", "Gym", "high", A("lower"), "Squats, lunges and step-ups. Strong legs keep you active and steady on your feet.", "Strength"),
+    cls("c-wed", 3, "08:30", "Yoga", "Garden terrace", "low", A("terrace"), "Mobility, balance and breathing. The recovery day of the week.", "Mobility"),
+    cls("c-thu", 4, "08:30", "Strength, upper body", "Gym", "high", A("upper"), "Pushing, pulling and carrying. For the back, shoulders and grip.", "Strength"),
+    cls("c-fri", 5, "08:30", "Pilates", "Pilates studio", "low", A("pilates"), "Slow, controlled work for the core, the spine and posture.", "Core"),
+    { ...cls("c-sun", 7, "09:30", "Social Run", "Along the coast", "low", A("coast"), "Run or walk at an easy pace, with your neighbours and guests. We start and end at Tyrian, with time for coffee.", "Together"), capacity: 20, duration_min: 45 },
   ];
   const byId = new Map(classes.map((c) => [c.id, c]));
 
   const events: Row[] = [
-    { id: "e-opening", date: "2027-09-18", time: "09:00", title: "Owners Season Opening", venue: "Pool and spa", host: "Continuum Living", capacity: 40, kind: "signature", description: "The start of the season: a morning class together, then the pool and the spa.", image: A("e-pool") },
-    { id: "e-heat", date: "2027-10-16", time: "10:00", title: "Heat & Cold Therapy Workshop", venue: "Thermal area", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Learn how to use heat and cold for recovery and better sleep, guided step by step.", image: A("e-heat") },
-    { id: "e-row", date: "2027-11-20", time: "10:00", title: "Rowing Challenge", venue: "Gym", host: "Continuum Living", capacity: 12, kind: "social", description: "Teams of two on the rowers. Short distances, for every level.", image: A("e-row") },
-    { id: "e-xmas", date: "2027-12-17", time: "19:00", title: "Christmas Recovery Evening", venue: "Multimedia room", host: "Continuum Living", capacity: 24, kind: "signature", description: "Stretching and breathing with a coach, then a film with your neighbours.", image: A("e-cinema") },
-    { id: "e-clinic", date: "2028-01-22", time: "09:30", title: "New Year Running Clinic", venue: "Gym", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Running technique on the treadmill, with personal advice from the coach.", image: A("e-run") },
-    { id: "e-ski", date: "2028-02-11", time: "10:00", title: "The Ski Weekend", venue: "Two nights · Sierra Nevada", host: "Continuum Living", capacity: 16, kind: "signature", description: "Two nights in Sierra Nevada: guided skiing by day, mobility in the morning.", image: A("ski_w") },
-    { id: "e-brunch", date: "2028-03-18", time: "10:00", title: "Pilates & Brunch", venue: "Garden terrace", host: "Continuum Living", capacity: 16, kind: "dining", description: "A Pilates class in the garden, then a healthy brunch together.", image: A("e-brunch") },
+    { id: "e-opening", date: "2027-09-18", time: "09:00", title: "Owners Season Opening", venue: "Pool and spa", host: "Continuum Living", capacity: 40, kind: "signature", description: "The first morning of the season: a class together, then the pool, the spa and breakfast.", image: A("pool") },
+    { id: "e-heat", date: "2027-10-16", time: "10:00", title: "Heat & Cold Therapy", venue: "Thermal area", host: "Continuum Living", capacity: 12, kind: "workshop", description: "A workshop on sauna and cold water: how long, how often, and what it does for sleep and recovery.", image: A("spa") },
+    { id: "e-row", date: "2027-11-20", time: "10:00", title: "Rowing Challenge", venue: "Gym", host: "Continuum Living", capacity: 12, kind: "social", description: "Teams of two on the rowers. Short distances, for every level.", image: A("rowers") },
+    { id: "e-xmas", date: "2027-12-17", time: "19:30", title: "Christmas Cinema Night", venue: "Private cinema", host: "Continuum Living", capacity: 24, kind: "signature", description: "A Christmas film with your neighbours, with drinks and small bites.", image: A("cinema") },
+    { id: "e-hyrox", date: "2028-01-22", time: "09:30", title: "Hyrox Team Day", venue: "Gym", host: "Continuum Living", capacity: 16, kind: "social", description: "Run and train in teams of two, station by station. Every level can join.", image: A("gym") },
+    { id: "e-ski", date: "2028-02-11", time: "10:00", title: "The Ski Weekend", venue: "Sierra Nevada, two nights", host: "Continuum Living", capacity: 16, kind: "signature", description: "Guided skiing by day, mobility in the morning and long dinners together.", image: A("ski") },
+    { id: "e-brunch", date: "2028-03-18", time: "10:00", title: "Pilates & Brunch", venue: "Garden terrace", host: "Continuum Living", capacity: 16, kind: "dining", description: "A Pilates class in the garden, then a long brunch together.", image: A("garden") },
     { id: "e-road", date: "2028-04-08", time: "08:30", title: "Road Bike Tour", venue: "Ronda road", host: "Continuum Living", capacity: 12, kind: "excursion", description: "A guided ride into the hills, with coffee at the top.", image: A("road") },
-    { id: "e-water", date: "2028-05-20", time: "10:00", title: "Water Recovery Morning", venue: "Indoor pool", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Easy movement and breathing in the water, to help the body recover.", image: A("e-water") },
-    { id: "e-getaway", date: "2028-06-16", time: "10:00", title: "Performance Getaway", venue: "Two nights · Andalusian hills", host: "Continuum Living", capacity: 14, kind: "signature", description: "Two nights away: daily training and recovery in the hills.", image: A("getaway_w") },
-    { id: "e-breath", date: "2028-07-15", time: "09:00", title: "Mobility & Breathwork Morning", venue: "Spa lounge", host: "Continuum Living", capacity: 14, kind: "workshop", description: "A quiet morning of stretching and breathing before the summer day.", image: A("e-lounge") },
-    { id: "e-golf", date: "2028-08-19", time: "08:00", title: "Golf Mobility Morning", venue: "On the course", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Mobility and rotation work, before the first tee.", image: A("golf_w") },
+    { id: "e-sound", date: "2028-05-19", time: "20:00", title: "Floating Sound Bath", venue: "Indoor pool", host: "Continuum Living", capacity: 12, kind: "workshop", description: "You lie on a floating mat in the warm pool, while live singing bowls fill the room.", image: A("water") },
+    { id: "e-getaway", date: "2028-06-16", time: "10:00", title: "Performance Getaway", venue: "Andalusian hills, two nights", host: "Continuum Living", capacity: 14, kind: "signature", description: "Daily training, good food and full recovery, away from home.", image: A("getaway") },
+    { id: "e-sleep", date: "2028-07-15", time: "18:00", title: "Sleep Masterclass", venue: "Spa lounge", host: "Continuum Living", capacity: 20, kind: "workshop", description: "A sleep expert explains how to sleep deeper, and answers your questions.", image: A("lounge") },
+    { id: "e-golf", date: "2028-08-19", time: "08:00", title: "Golf Mobility Morning", venue: "On the course", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Hip and back mobility for a freer swing, before the first tee.", image: A("golf") },
   ];
 
   const bookings: Row[] = [];

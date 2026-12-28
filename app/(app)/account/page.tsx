@@ -53,9 +53,9 @@ export default function AccountPage() {
         <LogoMark className="oa-wm" />
         <div className="oa-eyebrow g" style={{ position: "relative" }}>Membership</div>
         <div style={{ fontFamily: "var(--serif)", fontSize: 25, marginTop: 8, position: "relative" }}>Longevity at Tyrian</div>
-        <div style={{ fontSize: 14, color: "#cfcac0", marginTop: 6, position: "relative" }}>Included with your residence</div>
-        <div className="oa-row" style={{ marginTop: 16, position: "relative", fontSize: 13, color: "#cfcac0" }}>
-          <span>Member since {since}</span><span style={{ color: "var(--gold)" }}>Valid until {until}</span>
+        <div style={{ fontSize: 14, color: "var(--mute)", marginTop: 6, position: "relative" }}>Included with your residence</div>
+        <div className="oa-row" style={{ marginTop: 16, position: "relative", fontSize: 13, color: "var(--mute)" }}>
+          <span>Member since {since}</span><span>Valid until {until}</span>
         </div>
       </div>
 

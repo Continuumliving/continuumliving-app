@@ -63,14 +63,14 @@ export default function HomePage() {
               <span style={{ fontSize: 14, opacity: 0.85 }}>
                 {next.c.venue} · {counts[countKey(next.c.id, next.b.session_date)] ?? 1} of {next.c.capacity} places
               </span>
-              <span className="oa-pill gold">Booked ✓</span>
+              <span className="oa-pill gold">Booked</span>
             </div>
           </div>
         </Link>
       ) : (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src="/img/tyrian/c-terrace.webp" alt="" />
+          <img fetchPriority="high" decoding="async" src="/img/tyrian/terrace-54.webp" alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">This week</div>
@@ -88,8 +88,8 @@ export default function HomePage() {
           <div className="k">This week</div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10 }}>
             <svg viewBox="0 0 44 44" width="58" height="58" aria-hidden="true">
-              <circle cx="22" cy="22" r="18" fill="none" stroke="#ece5d7" strokeWidth="5" />
-              <circle cx="22" cy="22" r="18" fill="none" stroke="#c09a55" strokeWidth="5" strokeDasharray={`${ring.toFixed(1)} 113.1`} strokeLinecap="round" transform="rotate(-90 22 22)" style={{ transition: "stroke-dasharray .5s" }} />
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#ebe3d7" strokeWidth="5" />
+              <circle cx="22" cy="22" r="18" fill="none" stroke="#a58a66" strokeWidth="5" strokeDasharray={`${ring.toFixed(1)} 113.1`} strokeLinecap="round" transform="rotate(-90 22 22)" style={{ transition: "stroke-dasharray .5s" }} />
             </svg>
             <div>
               <div className="oa-big">{Math.min(thisWeek, 99)}<small>/{WEEK_TARGET}</small></div>
@@ -100,7 +100,7 @@ export default function HomePage() {
         <Link href="/brief" className="oa-card oa-stat oa-dark">
           <div className="k">Health brief</div>
           <div className="oa-big" style={{ marginTop: 12 }}>44.1 <small style={{ color: "var(--gold)" }}>+2.3</small></div>
-          <div style={{ fontSize: 12.5, color: "#cfcac0", marginTop: 4 }}>VO₂ max, since your first test</div>
+          <div style={{ fontSize: 12.5, color: "var(--mute)", marginTop: 4 }}>VO₂ max, since your first test</div>
         </Link>
       </div>
 
@@ -120,7 +120,7 @@ export default function HomePage() {
           <div className="oa-eyebrow g" style={{ position: "relative" }}>Event · {eventWhen(nextEvent)}</div>
           <div style={{ fontSize: 19, fontWeight: 500, marginTop: 6, position: "relative" }}>{nextEvent.title}</div>
           <div style={{ fontSize: 13, opacity: 0.75, marginTop: 2, position: "relative" }}>
-            {going ? "You are going ✓" : `${Math.max(eventLeft, 0)} places left`}
+            {going ? "You are going" : `${Math.max(eventLeft, 0)} places left`}
           </div>
         </Link>
       )}

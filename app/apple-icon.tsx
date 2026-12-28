@@ -10,11 +10,11 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#15181f",
+          background: "#e6dccd",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#c09a55",
+          color: "#5f4f43",
           fontStyle: "italic",
           fontFamily: "Georgia, serif",
           fontSize: 120,
