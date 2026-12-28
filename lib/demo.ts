@@ -58,17 +58,17 @@ function seed(): Record<string, Row[]> {
   const byId = new Map(classes.map((c) => [c.id, c]));
 
   const events: Row[] = [
-    { id: "e-opening", date: "2027-09-18", time: "09:00", title: "Owners Season Opening", venue: "Pool and spa", host: "Continuum Living", capacity: 40, kind: "signature", description: "The first morning of the season: a class together, then the pool, the spa and breakfast.", image: A("pool") },
+    { id: "e-road", date: "2027-09-18", time: "08:30", title: "Road Bike Tour", venue: "Ronda road", host: "Continuum Living", capacity: 12, kind: "excursion", description: "A guided ride into the hills, with coffee at the top.", image: A("road") },
     { id: "e-heat", date: "2027-10-16", time: "10:00", title: "Heat & Cold Therapy", venue: "Thermal area", host: "Continuum Living", capacity: 12, kind: "workshop", description: "A workshop on sauna and cold water: how long, how often, and what it does for sleep and recovery.", image: A("coldwater") },
     { id: "e-row", date: "2027-11-20", time: "10:00", title: "Rowing Challenge", venue: "Gym", host: "Continuum Living", capacity: 12, kind: "social", description: "Teams of two on the rowers. Short distances, for every level.", image: A("rowers") },
-    { id: "e-xmas", date: "2027-12-17", time: "19:30", title: "Christmas Cinema Night", venue: "Private cinema", host: "Continuum Living", capacity: 24, kind: "signature", description: "A Christmas film with your neighbours, with drinks and small bites.", image: A("cinema") },
+    { id: "e-xmas", date: "2027-12-17", time: "19:30", title: "Christmas Cinema Night", venue: "Private cinema", host: "Continuum Living", capacity: 24, kind: "social", description: "A Christmas film with your neighbours, with drinks and small bites.", image: A("cinema") },
     { id: "e-hyrox", date: "2028-01-22", time: "09:30", title: "Hyrox Team Day", venue: "Gym", host: "Continuum Living", capacity: 16, kind: "social", description: "Run and train in teams of two, station by station. Every level can join.", image: A("gym") },
-    { id: "e-laconcha", date: "2028-02-12", time: "09:00", title: "La Concha Hike", venue: "Sierra Blanca", host: "Continuum Living", capacity: 16, kind: "signature", description: "To the top of La Concha with a mountain guide, with the whole coast below you. For owners with a good basic fitness.", image: A("laconcha") },
+    { id: "e-laconcha", date: "2028-02-12", time: "09:00", title: "La Concha Hike", venue: "Sierra Blanca", host: "Continuum Living", capacity: 16, kind: "social", description: "To the top of La Concha with a mountain guide, with the whole coast below you. For owners with a good basic fitness.", image: A("laconcha") },
     { id: "e-brunch", date: "2028-08-19", time: "10:00", title: "Pilates & Brunch", venue: "Garden terrace", host: "Continuum Living", capacity: 16, kind: "dining", description: "A Pilates class in the garden, then a long brunch together.", image: A("garden") },
-    { id: "e-road", date: "2028-03-18", time: "08:30", title: "Road Bike Tour", venue: "Ronda road", host: "Continuum Living", capacity: 12, kind: "excursion", description: "A guided ride into the hills, with coffee at the top.", image: A("road") },
     { id: "e-sound", date: "2028-05-19", time: "20:00", title: "Floating Sound Bath", venue: "Indoor pool", host: "Continuum Living", capacity: 12, kind: "workshop", description: "You lie on a floating mat in the warm pool, while live singing bowls fill the room.", image: A("water") },
-    { id: "e-challenge", date: "2028-06-17", time: "10:00", title: "Gym Challenge Day", venue: "Gym", host: "Continuum Living", capacity: 20, kind: "signature", description: "Six stations, small teams and a coach at every step. Bring a friend, finish together.", image: A("challenge") },
+    { id: "e-challenge", date: "2028-06-17", time: "10:00", title: "Gym Challenge Day", venue: "Gym", host: "Continuum Living", capacity: 20, kind: "social", description: "Six stations, small teams and a coach at every step. You start with neighbours and finish as a team.", image: A("challenge") },
     { id: "e-longevity", date: "2028-07-14", time: "19:00", title: "Longevity Workshop", venue: "Lobby lounge", host: "Continuum Living", capacity: 20, kind: "workshop", description: "A relaxed evening with your coach: what VO₂ max, heart rate and muscle mass say about how you age.", image: A("lobby") },
+    { id: "e-swim", date: "2028-03-18", time: "10:00", title: "Swim Technique Morning", venue: "Indoor pool", host: "Continuum Living", capacity: 10, kind: "workshop", description: "A coach in the water and small groups. Swim easier, breathe better and feel the difference in one morning.", image: A("pool") },
     { id: "e-golf", date: "2028-04-08", time: "10:00", title: "Golf Mobility Morning", venue: "Golf simulator", host: "Continuum Living", capacity: 8, kind: "workshop", description: "Hip and back mobility for a freer swing, then straight into the simulator to feel the difference.", image: A("golfsim") },
   ];
 
@@ -88,7 +88,7 @@ function seed(): Record<string, Row[]> {
       return { id: `h-${i}`, profile_id: OWNER_ID, class_id: c.id, title: c.title, venue: c.venue, intensity: c.intensity, session_date: b.session_date, completed_at: `${b.session_date}T09:00:00Z` };
     });
 
-  const event_rsvps: Row[] = [{ id: "r-1", profile_id: OWNER_ID, event_id: "e-opening", created_at: now }];
+  const event_rsvps: Row[] = [{ id: "r-1", profile_id: OWNER_ID, event_id: "e-road", created_at: now }];
 
   const profiles: Row[] = [
     { id: OWNER_ID, first_name: "Alexander", last_name: "Whitmore", email: "owner@tyrian-demo.com", development: "tyrian", unit_number: "B-12", joined_at: "2026-09-01T10:00:00Z", role: "user" },

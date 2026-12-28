@@ -57,7 +57,7 @@ export default function EventsPage() {
           <div className="oa-eyebrow">{day(sel)} · {sel.time}</div>
           <h2>{sel.title}</h2>
           <p>{sel.description}</p>
-          <div className="ty-facts"><span>{sel.venue}</span><span>{left(sel)} places left</span>{sel.kind === "signature" && <span>Guests welcome</span>}</div>
+          <div className="ty-facts"><span>{sel.venue}</span><span>{left(sel)} places left</span></div>
           {button(sel)}
         </Sheet>
       )}
