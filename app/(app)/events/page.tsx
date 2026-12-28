@@ -5,13 +5,13 @@ import { Sheet } from "@/components/oa/Sheet";
 import { useActions } from "@/components/oa/useActions";
 import { useEventCounts, useEvents, useRsvps } from "@/lib/data-context";
 import { todayMadridISO } from "@/lib/dates";
-import { eventImage, fullPhoto, isTall } from "@/lib/owners";
+import { eventImage, gridPhoto, sheetPhoto } from "@/lib/owners";
 import type { EventRow } from "@/lib/types";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const day = (e: EventRow) => `${Number(e.date.slice(8))} ${MON[Number(e.date.slice(5, 7)) - 1]}`;
 
-/** The year at a glance: wide photos over the full width, tall photos side by side, nothing cropped. */
+/** The year at a glance: twelve identical cards, two in a row. */
 export default function EventsPage() {
   const events = useEvents();
   const rsvps = useRsvps();
@@ -40,20 +40,17 @@ export default function EventsPage() {
         <p className="oa-sub" style={{ marginTop: 6 }}>One a month, with your neighbours.</p>
       </div>
       <div className="ty-year">
-        {list.map((e) => {
-          const src = eventImage(e);
-          return (
-            <button key={e.id} className={`ty-ev ${isTall(src) ? "tall" : "wide"}`} onClick={() => setOpen(e.id)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img decoding="async" src={fullPhoto(src)} alt="" />
-              <span className="d">{day(e)}{mine(e) ? " · You are going" : ""}</span>
-              <span className="n">{e.title}</span>
-            </button>
-          );
-        })}
+        {list.map((e) => (
+          <button key={e.id} className="ty-ev" onClick={() => setOpen(e.id)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img decoding="async" src={gridPhoto(eventImage(e))} alt="" />
+            <span className="d">{day(e)}{mine(e) ? " · You are going" : ""}</span>
+            <span className="n">{e.title}</span>
+          </button>
+        ))}
       </div>
       {sel && (
-        <Sheet image={fullPhoto(eventImage(sel))} onClose={close}>
+        <Sheet image={sheetPhoto(eventImage(sel))} onClose={close}>
           <div className="oa-eyebrow">{day(sel)} · {sel.time}</div>
           <h2>{sel.title}</h2>
           <p>{sel.description}</p>
