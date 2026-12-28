@@ -31,13 +31,16 @@ function nextOn(day: number, skip = 0): string {
   return madridDateOffsetISO(0);
 }
 
-/** Earlier dates this month on the given weekday. */
+/** Earlier dates this quarter on the given weekday, newest first. Now and then a class is missed. */
 function pastOn(day: number): string[] {
   const out: string[] = [];
-  for (let i = 1; i <= 31; i++) {
+  const [y, m] = todayMadridISO().split("-").map(Number);
+  const start = `${y}-${String(Math.floor((m - 1) / 3) * 3 + 1).padStart(2, "0")}-01`;
+  let n = 0;
+  for (let i = 1; i <= 92; i++) {
     const iso = madridDateOffsetISO(-i);
-    if (iso.slice(0, 7) !== todayMadridISO().slice(0, 7)) break;
-    if (isoWeekday(iso) === day) out.push(iso);
+    if (iso < start) break;
+    if (isoWeekday(iso) === day && (n++ + day) % 5 !== 4) out.push(iso);
   }
   return out;
 }
@@ -91,11 +94,11 @@ function seed(): Record<string, Row[]> {
   const event_rsvps: Row[] = [{ id: "r-1", profile_id: OWNER_ID, event_id: "e-road", created_at: now }];
 
   const profiles: Row[] = [
-    { id: OWNER_ID, first_name: "Alexander", last_name: "Whitmore", email: "owner@tyrian-demo.com", development: "tyrian", unit_number: "B-12", joined_at: "2026-09-01T10:00:00Z", role: "user" },
+    { id: OWNER_ID, first_name: "Alexander", last_name: "Whitmore", email: "owner@tyrian-demo.com", development: "tyrian", unit_number: "B-12", joined_at: "2026-01-12T10:00:00Z", role: "user" },
   ];
 
-  const m0 = todayMadridISO().slice(0, 7);
-  const monthsBack = (k: number) => madridDateOffsetISO(-30 * k).slice(0, 7) + "-05";
+  const q0 = (() => { const [y, m] = todayMadridISO().split("-").map(Number); return `${y}-${String(Math.floor((m - 1) / 3) * 3 + 1).padStart(2, "0")}-01`; })();
+  const monthsBack = (k: number) => madridDateOffsetISO(-91 * k).slice(0, 7) + "-05";
   const health_metrics: Row[] = [];
   const series: Array<[string, number[]]> = [
     ["weight", [81.2, 80.1, 79.0, 78.4]],
@@ -108,7 +111,7 @@ function seed(): Record<string, Row[]> {
   }
 
   const weekly_briefs: Row[] = [
-    { id: "wb-1", resident_id: OWNER_ID, week_start: `${m0}-01`, note: "Your fitness is up and you recover faster, Alexander. The yoga helps: your hips move better than in your first test. Next month we build leg strength.", focus: "Leg strength on Tuesday, and Pilates on Friday for your back.", published: true, published_at: now, updated_at: now },
+    { id: "wb-1", resident_id: OWNER_ID, week_start: q0, note: "Your fitness is up and you recover faster, Alexander. The yoga helps: your hips move better than in your first test. Next quarter we build leg strength.", focus: "Leg strength on Tuesday, and Pilates on Friday for your back.", published: true, published_at: now, updated_at: now },
   ];
 
   const coach_messages: Row[] = [
@@ -226,7 +229,7 @@ function rpc(name: string, args: Record<string, any> = {}): Promise<{ data: any;
       data = d.events.map((e, i) => ({ event_id: e.id, n: Math.min(e.capacity - 1, Math.round(e.capacity * [0.2, 0.5, 0.4, 0.35, 0.55, 0.3, 0.45, 0.25, 0.4, 0.3, 0.5, 0.2][i % 12]) + d.event_rsvps.filter((r) => r.event_id === e.id).length) }));
       break;
     case "my_health_profile":
-      data = [{ resident_id: OWNER_ID, consent_at: "2026-09-02T10:00:00Z", goal: "Fit, strong and free of back pain.", intake_date: "2026-09-02", next_review: madridDateOffsetISO(20), coach_notes: null }];
+      data = [{ resident_id: OWNER_ID, consent_at: "2026-01-13T10:00:00Z", goal: "Fit, strong and free of back pain.", intake_date: "2026-01-13", next_review: madridDateOffsetISO(20), coach_notes: null }];
       break;
     case "my_unread_count":
       data = d.coach_messages.filter((m) => m.resident_id === OWNER_ID && m.sender_id !== OWNER_ID && !m.read_at).length;

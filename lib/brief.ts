@@ -38,7 +38,20 @@ export interface WeeklyBrief {
   updated_at: string;
 }
 
-/** First day of the current Madrid month (briefs are monthly; stored in week_start). */
+/** First day of the current quarter (the Health Brief is written once a quarter; stored in week_start). */
+export function thisQuarterStart(): string {
+  const [y, m] = todayMadridISO().split("-").map(Number);
+  return `${y}-${String(Math.floor((m - 1) / 3) * 3 + 1).padStart(2, "0")}-01`;
+}
+
+const SEASON = ["Winter", "Spring", "Summer", "Autumn"];
+/** "Autumn 2026" for October to December, and so on. */
+export function quarterLabel(iso: string): string {
+  const [y, m] = iso.split("-").map(Number);
+  return `${SEASON[Math.floor((m - 1) / 3)]} ${y}`;
+}
+
+/** First day of the current Madrid month. */
 export function thisMonthStart(): string {
   return `${todayMadridISO().slice(0, 7)}-01`;
 }

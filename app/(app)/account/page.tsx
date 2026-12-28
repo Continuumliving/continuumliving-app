@@ -60,7 +60,7 @@ export default function AccountPage() {
       </div>
 
       <div className="oa-grid4">
-        <div className="oa-card oa-stat"><div className="k">Sessions</div><div className="oa-big" style={{ marginTop: 6 }}>{past.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>since you joined</div></div>
+        <div className="oa-card oa-stat"><div className="k">Sessions</div><div className="oa-big" style={{ marginTop: 6 }}>{past.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>this quarter</div></div>
         <div className="oa-card oa-stat"><div className="k">This month</div><div className="oa-big" style={{ marginTop: 6 }}>{thisMonth.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>{hiMonth} high · {thisMonth.length - hiMonth} low</div></div>
         <div className="oa-card oa-stat"><div className="k">Upcoming</div><div className="oa-big" style={{ marginTop: 6 }}>{upcoming.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>classes booked</div></div>
         <div className="oa-card oa-stat"><div className="k">Events</div><div className="oa-big" style={{ marginTop: 6 }}>{myEvents.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>seats reserved</div></div>
