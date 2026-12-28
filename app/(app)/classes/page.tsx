@@ -5,7 +5,7 @@ import { Sheet } from "@/components/oa/Sheet";
 import { useActions } from "@/components/oa/useActions";
 import { useBookings, useClassCounts, useClasses } from "@/lib/data-context";
 import { formatLongDate, madridDateOffsetISO } from "@/lib/dates";
-import { classImage, countKey } from "@/lib/owners";
+import { classImage, countKey, fullPhoto } from "@/lib/owners";
 
 const DAY = ["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -81,7 +81,7 @@ export default function ClassesPage() {
         })}
       </div>
       {sel && (
-        <Sheet image={classImage(sel.c)} onClose={close}>
+        <Sheet image={fullPhoto(classImage(sel.c))} onClose={close}>
           <div className="oa-eyebrow">{formatLongDate(sel.iso)} · {sel.c.time}</div>
           <h2>{sel.c.title}</h2>
           <p>{sel.c.description}</p>

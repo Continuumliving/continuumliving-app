@@ -12,7 +12,7 @@ import {
   useRsvps,
 } from "@/lib/data-context";
 import { formatLongDate, greeting, todayMadridISO, madridDateOffsetISO } from "@/lib/dates";
-import { classImage, countKey, eventWhen, initials } from "@/lib/owners";
+import { classImage, countKey, eventWhen, fullPhoto, initials } from "@/lib/owners";
 
 const WEEK_TARGET = 5;
 
@@ -54,7 +54,7 @@ export default function HomePage() {
       {next ? (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src={classImage(next.c)} alt="" />
+          <img fetchPriority="high" decoding="async" src={fullPhoto(classImage(next.c))} alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">Next · {formatLongDate(next.b.session_date).split(" ").slice(0, 2).join(" ")} {next.c.time}</div>
@@ -70,7 +70,7 @@ export default function HomePage() {
       ) : (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src="/img/tyrian/terrace-54.webp" alt="" />
+          <img fetchPriority="high" decoding="async" src="/img/tyrian/terrace-full.webp" alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">This week</div>

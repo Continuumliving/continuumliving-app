@@ -104,3 +104,8 @@ export function eventWhen(e: EventRow): string {
 export function initials(first: string, last: string): string {
   return `${(first || "").charAt(0)}${(last || "").charAt(0)}`.toUpperCase() || "C";
 }
+
+/** The complete photo, in its own format, without any crop. */
+export const fullPhoto = (src: string): string => src.replace("-54.webp", "-full.webp");
+const TALL = ["coldwater", "rowers", "golfsim", "water", "pilates", "runner"];
+export const isTall = (src: string): boolean => TALL.some((n) => src.includes(`/${n}-`));
