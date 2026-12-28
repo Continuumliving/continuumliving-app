@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
- * Design Hills demo build.
+ * Tyrian Residences demo build.
  *
  * On this branch the app runs without Supabase: every query goes to an
- * in-memory store seeded with Design Hills classes, events and one demo owner.
+ * in-memory store seeded with Tyrian classes, events and one demo owner.
  * Nothing is read from or written to the live database.
  */
 import { madridDateOffsetISO, todayMadridISO } from "./dates";
@@ -14,7 +14,7 @@ type Row = Record<string, any>;
 
 const OWNER_ID = "demo-owner";
 const COACH_ID = "demo-coach";
-const A = (n: string) => `/img/dh/${n}.webp`;
+const A = (n: string) => `/img/tyrian/${n}.webp`;
 
 function isoWeekday(iso: string): number {
   const [y, m, d] = iso.split("-").map(Number);
@@ -47,55 +47,39 @@ function seed(): Record<string, Row[]> {
   const cls = (id: string, day: number, time: string, title: string, venue: string, intensity: "high" | "low", image: string, description: string, category: string | null = null): Row => ({
     id, day, time, title, venue, intensity, coach: "Tomash Marko", duration_min: 50, description, active: true, capacity: 6, image, category,
   });
-  const STRENGTH = "Compound lifts and power work in small groups of six, every set heart-rate monitored.";
-  const PILATES = "Core strength, posture and control on the reformer, in small groups.";
-  const YOGA = "Joint mobility, flexibility and breathing. The perfect start of the day.";
-  const CIRCUIT = "Intervals on bike, rower and kettlebells. Fitness you feel on the padel court.";
-  const BOXING = "Technique, footwork and conditioning in the ring. For beginners and experienced owners.";
   const classes: Row[] = [
-    cls("c-mon-am", 1, "07:30", "Strength & Power", "Gym", "high", A("gym_marble"), STRENGTH, "Push"),
-    cls("c-mon-pm", 1, "18:30", "Reformer Pilates", "Pilates studio", "low", A("pilates_brunch_w"), PILATES, "Restore"),
-    cls("c-tue-am", 2, "07:30", "Yoga & Mobility", "Yoga studio", "low", A("yoga"), YOGA, "Restore"),
-    cls("c-tue-pm", 2, "18:30", "Boxing", "Boxing ring", "high", A("boxing"), BOXING, "Push"),
-    cls("c-wed-am", 3, "07:30", "Conditioning Circuit", "Gym", "high", A("gym_light"), CIRCUIT, "Push"),
-    cls("c-wed-pm", 3, "18:30", "Padel Performance", "Padel courts", "high", A("padel_w"), "Speed, reaction and rotation work on court, then coached play.", "Push"),
-    cls("c-thu-am", 4, "07:30", "Reformer Pilates", "Pilates studio", "low", A("pilates_brunch_w"), PILATES, "Restore"),
-    cls("c-thu-pm", 4, "18:30", "Strength & Power", "Gym", "high", A("gym_marble"), STRENGTH, "Push"),
-    cls("c-fri-am", 5, "07:30", "Boxing", "Boxing ring", "high", A("boxing"), BOXING, "Push"),
-    cls("c-fri-pm", 5, "17:30", "Golf Mobility", "Golf simulator", "low", A("golf_w"), "Hip and shoulder mobility for a freer, longer swing.", "Restore"),
-    cls("c-sat-am", 6, "08:30", "Trail Run", "La Concha trails", "high", A("trail"), "A guided trail run in the hills above Marbella, at your own pace, coffee after.", "Explore"),
-    cls("c-sun-am", 7, "10:00", "Pool Recovery", "Indoor pool", "low", A("pool"), "Easy movement and breathing in the water, followed by the sauna.", "Restore"),
+    cls("c-mon", 1, "08:30", "Conditioning", "Gym", "high", A("conditioning"), "Intervals and steady work on the rower, bike and treadmill. Trains the heart and raises VO₂ max.", "Heart"),
+    cls("c-tue", 2, "08:30", "Strength, lower body", "Gym", "high", A("lower"), "Squats, lunges and step-ups. Strong legs keep you active and steady on your feet.", "Strength"),
+    cls("c-wed", 3, "08:30", "Yoga", "Garden terrace", "low", A("yoga"), "Mobility, balance and breathing. The recovery day of the week.", "Mobility"),
+    cls("c-thu", 4, "08:30", "Strength, upper body", "Gym", "high", A("upper"), "Pushing, pulling and carrying. For the back, shoulders and grip.", "Strength"),
+    cls("c-fri", 5, "08:30", "Pilates", "Pilates studio", "low", A("pilates"), "Slow, controlled work for the core, the spine and posture.", "Core"),
+    { ...cls("c-sun", 7, "09:30", "Social Run", "Along the coast", "low", A("run"), "Run or walk at an easy pace, with your neighbours and guests. We start and end at Tyrian, with time for coffee.", "Together"), capacity: 20, duration_min: 45 },
   ];
   const byId = new Map(classes.map((c) => [c.id, c]));
 
   const events: Row[] = [
-    { id: "e-opening", date: "2027-09-18", time: "09:00", title: "Owners Season Opening", venue: "The gardens", host: "Hosted by Design Hills", capacity: 40, kind: "signature", description: "The start of the owners’ event season: a sunrise session in the gardens and a private breakfast.", image: A("front") },
-    { id: "e-mtb", date: "2027-10-16", time: "09:00", title: "Mountain Bike Tour", venue: "Sierra de las Nieves", host: "Hosted by Design Hills", capacity: 12, kind: "excursion", description: "Trails through the pines, with views down to the coast.", image: A("mtb_w") },
-    { id: "e-olive", date: "2027-11-20", time: "17:00", title: "Olive Oil Tasting", venue: "A family finca", host: "Hosted by Design Hills", capacity: 20, kind: "dining", description: "The new harvest, tasted among the olive trees with bread and local produce.", image: A("olive_w") },
-    { id: "e-xmas", date: "2027-12-18", time: "19:30", title: "Christmas Dinner", venue: "Private dining room", host: "Hosted by Design Hills", capacity: 60, kind: "signature", description: "A festive dinner with every owner to celebrate the year together.", image: A("christmas_dinner_dh") },
-    { id: "e-padel", date: "2028-01-22", time: "11:00", title: "Padel Tournament", venue: "The owners’ cup", host: "Hosted by Design Hills", capacity: 16, kind: "social", description: "Friendly doubles for every level, lunch after.", image: A("padel_w") },
-    { id: "e-ski", date: "2028-02-11", time: "10:00", title: "The Ski Weekend", venue: "Two nights · Sierra Nevada", host: "Hosted by Design Hills", capacity: 16, kind: "signature", description: "Two nights in Sierra Nevada: guided skiing, morning mobility and dinners together.", image: A("ski_w") },
-    { id: "e-brunch", date: "2028-03-11", time: "10:00", title: "Pilates & Brunch", venue: "Pilates studio and terrace", host: "Hosted by Design Hills", capacity: 16, kind: "dining", description: "A Pilates class, then a long brunch together on the terrace.", image: A("pilates_brunch_w") },
-    { id: "e-bike", date: "2028-04-08", time: "08:30", title: "Road Bike Tour", venue: "Ronda road climb", host: "Hosted by Design Hills", capacity: 12, kind: "excursion", description: "A guided ride into the hills above Marbella, coffee at the top.", image: A("bike_w") },
-    { id: "e-dinner", date: "2028-05-19", time: "20:00", title: "Longevity Dinner", venue: "The terrace", host: "Hosted by Design Hills", capacity: 24, kind: "dining", description: "A guest expert and a menu built around recovery and longevity.", image: A("longevity_w") },
-    { id: "e-getaway", date: "2028-06-16", time: "10:00", title: "Performance Getaway", venue: "Two nights · Andalusian hills", host: "Hosted by Design Hills", capacity: 14, kind: "signature", description: "Two nights away: daily training, recovery and long dinners in the hills.", image: A("getaway_w") },
-    { id: "e-cinema", date: "2028-07-21", time: "20:00", title: "Cinema Evening", venue: "Open-air cinema", host: "Hosted by Design Hills", capacity: 14, kind: "social", description: "A film under the stars for owners, with drinks and a light dinner.", image: A("open_cinema") },
-    { id: "e-golf", date: "2028-08-19", time: "07:30", title: "Golf Mobility Morning", venue: "On the course", host: "Hosted by Design Hills", capacity: 12, kind: "workshop", description: "Mobility and rotation work on the course, before the first tee.", image: A("golf_w") },
+    { id: "e-opening", date: "2027-09-17", time: "08:00", title: "Owners Season Opening", venue: "Rooftop", host: "Continuum Living", capacity: 40, kind: "signature", description: "Sunrise training on the rooftop, to open the owners’ season together.", image: A("opening") },
+    { id: "e-mtb", date: "2027-10-15", time: "09:00", title: "Mountain Bike Tour", venue: "Sierra Bermeja", host: "Continuum Living", capacity: 12, kind: "excursion", description: "A guided ride through the pines, with views down to the coast.", image: A("mtb_w") },
+    { id: "e-hike", date: "2027-11-20", time: "09:00", title: "Mountain Hike", venue: "Sierra de las Nieves", host: "Continuum Living", capacity: 16, kind: "excursion", description: "A guided walk in the mountains, at a pace for everyone.", image: A("hike") },
+    { id: "e-padel", date: "2027-12-11", time: "11:00", title: "Christmas Padel Cup", venue: "Padel club", host: "Continuum Living", capacity: 24, kind: "signature", description: "Mixed teams, all levels. The last event of the year with your neighbours.", image: A("padel_w") },
+    { id: "e-boxing", date: "2028-01-22", time: "09:30", title: "Boxing Morning", venue: "Studio", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Technique, footwork and pad work. No experience needed.", image: "/img/boxing.webp" },
+    { id: "e-ski", date: "2028-02-11", time: "10:00", title: "The Ski Weekend", venue: "Two nights · Sierra Nevada", host: "Continuum Living", capacity: 16, kind: "signature", description: "Two nights in Sierra Nevada: guided skiing by day, mobility in the morning.", image: A("ski_w") },
+    { id: "e-pilates", date: "2028-03-18", time: "10:00", title: "Pilates Morning", venue: "Pilates studio", host: "Continuum Living", capacity: 12, kind: "workshop", description: "A longer class with a guest instructor, on the reformers.", image: A("pilates_brunch_w") },
+    { id: "e-road", date: "2028-04-08", time: "08:30", title: "Road Bike Tour", venue: "Ronda road", host: "Continuum Living", capacity: 12, kind: "excursion", description: "A guided ride into the hills, with coffee at the top.", image: A("road") },
+    { id: "e-hyrox", date: "2028-05-20", time: "09:30", title: "Hyrox Team Day", venue: "Gym", host: "Continuum Living", capacity: 16, kind: "social", description: "Teams of two. Eight stations, one finish, for every level.", image: "/img/kb.webp" },
+    { id: "e-getaway", date: "2028-06-16", time: "10:00", title: "Performance Getaway", venue: "Two nights · Andalusian hills", host: "Continuum Living", capacity: 14, kind: "signature", description: "Two nights away: daily training and recovery in the hills.", image: A("getaway_w") },
+    { id: "e-swim", date: "2028-07-15", time: "08:30", title: "Open-Water Swim", venue: "From the beach at Tyrian", host: "Continuum Living", capacity: 14, kind: "excursion", description: "A coached swim along the shore, with a safety kayak next to the group.", image: A("swim") },
+    { id: "e-golf", date: "2028-08-19", time: "08:00", title: "Golf Mobility Morning", venue: "On the course", host: "Continuum Living", capacity: 12, kind: "workshop", description: "Mobility and rotation work, before the first tee.", image: A("golf_w") },
   ];
-
-
-
 
   const bookings: Row[] = [];
   let n = 0;
   const book = (classId: string, date: string, attended: boolean | null) =>
     bookings.push({ id: `b-${++n}`, profile_id: OWNER_ID, class_id: classId, session_date: date, created_at: now, attended });
-  for (const d of pastOn(1)) book("c-mon-am", d, true);
-  for (const d of pastOn(3)) book("c-wed-pm", d, true);
-  for (const d of pastOn(4)) book("c-thu-am", d, true);
-  book("c-wed-am", nextOn(3, 1), null);
-  book("c-fri-pm", nextOn(5, 1), null);
-  book("c-sat-am", nextOn(6, 1), null);
+  for (const [k, id] of [[1, "c-mon"], [3, "c-wed"], [4, "c-thu"], [7, "c-sun"]] as Array<[number, string]>) for (const d of pastOn(k)) book(id, d, true);
+  book("c-wed", nextOn(3, 1), null);
+  book("c-thu", nextOn(4, 1), null);
+  book("c-sun", nextOn(7, 1), null);
 
   const session_history: Row[] = bookings
     .filter((b) => b.attended)
@@ -107,7 +91,7 @@ function seed(): Record<string, Row[]> {
   const event_rsvps: Row[] = [{ id: "r-1", profile_id: OWNER_ID, event_id: "e-opening", created_at: now }];
 
   const profiles: Row[] = [
-    { id: OWNER_ID, first_name: "Alexander", last_name: "Whitmore", email: "owner@design-hills-demo.com", development: "designhills", unit_number: "B-12", joined_at: "2026-10-01T10:00:00Z", role: "user" },
+    { id: OWNER_ID, first_name: "Alexander", last_name: "Whitmore", email: "owner@tyrian-demo.com", development: "tyrian", unit_number: "B-12", joined_at: "2026-09-01T10:00:00Z", role: "user" },
   ];
 
   const m0 = todayMadridISO().slice(0, 7);
@@ -124,13 +108,13 @@ function seed(): Record<string, Row[]> {
   }
 
   const weekly_briefs: Row[] = [
-    { id: "wb-1", resident_id: OWNER_ID, week_start: `${m0}-01`, note: "Strong month, Alexander. Your squat is up and your recovery between sets is faster. Body fat is down again, steady and sustainable. Next month we add a second power day and keep Pilates on Wednesday for your back.", focus: "Power · hip mobility for golf", published: true, published_at: now, updated_at: now },
+    { id: "wb-1", resident_id: OWNER_ID, week_start: `${m0}-01`, note: "Your fitness is up and you recover faster, Alexander. The yoga helps: your hips move better than in your first test. Next month we build leg strength.", focus: "Leg strength on Tuesday, and Pilates on Friday for your back.", published: true, published_at: now, updated_at: now },
   ];
 
   const coach_messages: Row[] = [
-    { id: "cm-1", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Welcome to Design Hills, Alexander. Your VO₂ max test is booked for Wednesday at 07:30 at the test centre. I will meet you there. Bring water and training clothes.", created_at: madridDateOffsetISO(-12) + "T08:10:00Z", read_at: now },
+    { id: "cm-1", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Good morning, Alexander. Your new VO₂ max test is booked for Wednesday at 09:00 at the test centre. I will meet you there. Bring water and training clothes.", created_at: madridDateOffsetISO(-12) + "T08:10:00Z", read_at: now },
     { id: "cm-2", resident_id: OWNER_ID, sender_id: OWNER_ID, body: "Perfect, see you there. Could we look at my lower back as well?", created_at: madridDateOffsetISO(-12) + "T09:02:00Z", read_at: now },
-    { id: "cm-3", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Great retest this week. Your new plan is in the app, and I added Reformer Pilates on Monday for your back.", created_at: madridDateOffsetISO(-1) + "T17:40:00Z", read_at: null },
+    { id: "cm-3", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Your new Health Brief is ready. Try Pilates on Friday, it will help your back.", created_at: madridDateOffsetISO(-1) + "T17:40:00Z", read_at: null },
   ];
 
   return { classes, events, bookings, session_history, event_rsvps, profiles, health_metrics, weekly_briefs, coach_messages, health_profiles: [], push_subscriptions: [] };
@@ -142,8 +126,8 @@ let seq = 1000;
 
 const USER = {
   id: OWNER_ID,
-  email: "owner@design-hills-demo.com",
-  user_metadata: { first_name: "Alexander", last_name: "Whitmore", unit_number: "B-12", development: "designhills" },
+  email: "owner@tyrian-demo.com",
+  user_metadata: { first_name: "Alexander", last_name: "Whitmore", unit_number: "B-12", development: "tyrian" },
 };
 
 class Query implements PromiseLike<any> {
@@ -242,7 +226,7 @@ function rpc(name: string, args: Record<string, any> = {}): Promise<{ data: any;
       data = d.events.map((e, i) => ({ event_id: e.id, n: Math.min(e.capacity - 1, Math.round(e.capacity * [0.2, 0.5, 0.4, 0.35, 0.55, 0.3, 0.45, 0.25, 0.4, 0.3, 0.5, 0.2][i % 12]) + d.event_rsvps.filter((r) => r.event_id === e.id).length) }));
       break;
     case "my_health_profile":
-      data = [{ resident_id: OWNER_ID, consent_at: "2026-10-02T10:00:00Z", goal: "Stronger and leaner, and a pain-free golf season.", intake_date: "2026-10-02", next_review: madridDateOffsetISO(20), coach_notes: null }];
+      data = [{ resident_id: OWNER_ID, consent_at: "2026-09-02T10:00:00Z", goal: "Fit, strong and free of back pain.", intake_date: "2026-09-02", next_review: madridDateOffsetISO(20), coach_notes: null }];
       break;
     case "my_unread_count":
       data = d.coach_messages.filter((m) => m.resident_id === OWNER_ID && m.sender_id !== OWNER_ID && !m.read_at).length;

@@ -17,8 +17,8 @@ export default function EventsPage() {
     <main className="oa">
       <div>
         <div className="oa-eyebrow">Owners only</div>
-        <h1 className="oa-h1">Events</h1>
-        <p className="oa-sub" style={{ marginTop: 6 }}>The owners’ season, September to August. Four signature events, one each quarter. Guests welcome.</p>
+        <h1 className="oa-h1">Sport events</h1>
+        <p className="oa-sub" style={{ marginTop: 6 }}>One sport event a month, with your neighbours. Guests are welcome at the four signature events.</p>
       </div>
       {list.length === 0 && (
         <div className="oa-card oa-empty">
@@ -43,11 +43,11 @@ export default function EventsPage() {
                 <div className="oa-desc">{e.description}</div>
                 {e.kind === "signature" && <div className="oa-sig-guests">Guests welcome · bring your partner or friends</div>}
                 <div className="oa-row">
-                  <span className="oa-meta">{e.venue} · {left} seats left</span>
+                  <span className="oa-meta">{e.venue} · {left} places left</span>
                   {mine ? (
-                    <button className="oa-pill solid" onClick={() => unreserve(mine.id)} disabled={busy === mine.id}>Reserved ✓</button>
+                    <button className="oa-pill solid" onClick={() => unreserve(mine.id)} disabled={busy === mine.id}>You’re in ✓</button>
                   ) : (
-                    <button className="oa-pill gold" onClick={() => reserve(e.id)} disabled={left === 0 || busy === e.id}>{left === 0 ? "Full" : "Reserve my seat"}</button>
+                    <button className="oa-pill gold" onClick={() => reserve(e.id)} disabled={left === 0 || busy === e.id}>{left === 0 ? "Full" : "Join"}</button>
                   )}
                 </div>
               </div>

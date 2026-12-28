@@ -4,7 +4,7 @@ export function BrandMark() {
   return (
     <div className="auth-brand">
       <span className="auth-logo"><LogoMark /></span>
-      <span>DESIGN<em> </em>HILLS</span>
+      <span>TYRIAN</span>
     </div>
   );
 }

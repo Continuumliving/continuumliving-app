@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useActions } from "@/components/oa/useActions";
 import { useBookings, useClassCounts, useClasses } from "@/lib/data-context";
@@ -27,7 +26,8 @@ export default function ClassesPage() {
     <main className="oa">
       <div>
         <div className="oa-eyebrow">This week</div>
-        <h1 className="oa-h1">Classes</h1>
+        <h1 className="oa-h1">Your classes</h1>
+        <p className="oa-sub" style={{ marginTop: 6 }}>Five pillars of longevity, one each day. On Sunday we run together.</p>
       </div>
 
       <div className="oa-days" role="group" aria-label="Choose a day">
@@ -51,7 +51,7 @@ export default function ClassesPage() {
         {list.length === 0 && (
           <div className="oa-card oa-empty">
             <div className="oa-eyebrow">Rest day</div>
-            <p>No group classes on this day. Ask your coach for a private session, or use the facilities at your own pace.</p>
+            <p>No class on this day. Enjoy the gym, the pool and the spa at your own pace.</p>
           </div>
         )}
         {list.map((c) => {
@@ -92,15 +92,6 @@ export default function ClassesPage() {
         })}
       </div>
 
-      <Link href="/coach" className="oa-card oa-slim">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img loading="lazy" decoding="async" src="/img/dh/spa.webp" alt="" />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="oa-meta">On request · Studio or residence</div>
-          <div style={{ fontSize: 17, fontWeight: 500, marginTop: 3 }}>Private 1:1 Session</div>
-        </div>
-        <span className="oa-pill line">Request</span>
-      </Link>
     </main>
   );
 }

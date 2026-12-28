@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Design Hills · Owners",
-    short_name: "Design Hills",
+    name: "Tyrian · Owners",
+    short_name: "Tyrian",
     description:
-      "Classes, events, your coach and your personal health brief, for owners at Design Hills.",
+      "Classes, events, your coach and your personal health brief, for owners at Tyrian.",
     display: "standalone",
     orientation: "portrait",
     start_url: "/today",

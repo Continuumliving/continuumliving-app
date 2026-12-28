@@ -52,7 +52,7 @@ export default function AccountPage() {
       <div className="oa-dark oa-member">
         <LogoMark className="oa-wm" />
         <div className="oa-eyebrow g" style={{ position: "relative" }}>Membership</div>
-        <div style={{ fontFamily: "var(--serif)", fontSize: 25, marginTop: 8, position: "relative" }}>The Sierra Blanca Standard</div>
+        <div style={{ fontFamily: "var(--serif)", fontSize: 25, marginTop: 8, position: "relative" }}>Longevity at Tyrian</div>
         <div style={{ fontSize: 14, color: "#cfcac0", marginTop: 6, position: "relative" }}>Included with your residence</div>
         <div className="oa-row" style={{ marginTop: 16, position: "relative", fontSize: 13, color: "#cfcac0" }}>
           <span>Member since {since}</span><span style={{ color: "var(--gold)" }}>Valid until {until}</span>
@@ -108,12 +108,12 @@ export default function AccountPage() {
       <div className="oa-card oa-list">
         <PushToggle profileId={profile.id} />
         <div className="oa-kv"><span>Email</span><span>{profile.email}</span></div>
-        <a className="oa-kv" href="https://wa.me/34609019874" target="_blank" rel="noopener noreferrer"><span>Concierge</span><span>WhatsApp ›</span></a>
+        <a className="oa-kv" href="https://wa.me/34609019874" target="_blank" rel="noopener noreferrer"><span>Your coach</span><span>WhatsApp ›</span></a>
         <div className="oa-kv"><span>Language</span><span>English</span></div>
         {profile.role === "admin" && <Link className="oa-kv" href="/admin"><span>Coach & admin</span><span style={{ color: "var(--gold-d)" }}>Open admin panel ›</span></Link>}
       </div>
       <div style={{ alignSelf: "center", minWidth: 200 }}><SignOutButton /></div>
-      <div className="oa-footnote">Design Hills by Sierra Blanca Estates · Concept by Continuum Living</div>
+      <div className="oa-footnote">Tyrian Residences · Programme by Continuum Living</div>
     </main>
   );
 }

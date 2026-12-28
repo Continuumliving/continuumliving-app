@@ -5,9 +5,41 @@ import useSWR from "swr";
 import { Sparkline } from "@/components/oa/Sparkline";
 import { useBookings, useClasses, useProfile } from "@/lib/data-context";
 import { madridDateOffsetISO } from "@/lib/dates";
-import { fetchMyBrief, fmtDate, fmtValue, monthLabel, summarise, thisMonthStart } from "@/lib/brief";
+import { addMonthsISO, fetchMyBrief, fmtDate, fmtValue, monthLabel, summarise, thisMonthStart } from "@/lib/brief";
 import { getBrowserClient } from "@/lib/supabase/client";
 
+
+const VO2 = [41.8, 42.4, 43.2, 44.1];
+
+/** VO₂ max, month by month, over a photo of the coast. */
+function FitnessCard() {
+  const ms = thisMonthStart();
+  const pts = VO2.map((v, i) => [40 + i * 93, 238 - ((v - 41.8) / 2.3) * 96]);
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) d += ` C${pts[i - 1][0] + 42} ${pts[i - 1][1]} ${pts[i][0] - 42} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
+  return (
+    <article className="ty-fit">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img fetchPriority="high" decoding="async" src="/img/tyrian/sea.webp" alt="" />
+      <div className="t">
+        <div>Your fitness, VO₂ max</div>
+        <b>44.1</b>
+        <div className="u">+2.3 since your first test</div>
+      </div>
+      <svg viewBox="0 0 358 300" role="img" aria-label="VO₂ max from 41.8 to 44.1 in four months">
+        <defs><linearGradient id="ty-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".32" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient></defs>
+        <path d={`${d} L${pts[3][0]} 300 L${pts[0][0]} 300Z`} fill="url(#ty-g)" />
+        <path d={d} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+        {pts.map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={i === 3 ? 6.5 : 4.5} fill={i === 3 ? "#c09a55" : "#16203a"} stroke="#fff" strokeWidth="2" />
+            <text x={x} y={286} fill="#fff" fontSize="13" textAnchor="middle">{monthLabel(addMonthsISO(ms, i - 3)).slice(0, 3)}</text>
+          </g>
+        ))}
+      </svg>
+    </article>
+  );
+}
 
 export default function BriefPage() {
   const profile = useProfile();
@@ -68,6 +100,8 @@ export default function BriefPage() {
         <div className="oa-sub" style={{ marginTop: 4 }}>Month {monthNo} of your programme</div>
       </div>
 
+      <FitnessCard />
+
       {data && !consent && (
         <div className="oa-card oa-empty" style={{ gap: 12 }}>
           <div className="oa-eyebrow">Your consent</div>
@@ -81,6 +115,32 @@ export default function BriefPage() {
           </button>
         </div>
       )}
+
+      <article className="oa-card" style={{ padding: 18 }}>
+        <div style={{ display: "flex", gap: 14 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img loading="lazy" decoding="async" className="oa-av" src="/img/coach.webp" alt="" />
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="oa-eyebrow">Coach&rsquo;s note{latest ? ` · ${monthLabel(latest.week_start)}` : ""}</div>
+            <p className="oa-note">
+              {isLoading ? "…" : latest?.note || "Each month your coach writes how your month went and what to improve. Your first brief follows your first month."}
+            </p>
+            {latest?.focus && (
+              <div className="oa-focus">
+                <div className="oa-eyebrow" style={{ color: "var(--mute)" }}>Points to improve</div>
+                <p className="oa-note" style={{ marginTop: 6 }}>{latest.focus}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+
+      <div className="oa-card ty-three">
+        <div><span>Strength</span><b>Improved</b></div>
+        <div><span>Mobility</span><b>Improved</b></div>
+        <div><span>Recovery</span><b>Good</b></div>
+      </div>
+      <div className="oa-sub" style={{ textAlign: "center", fontSize: 13 }}>Only you and your coach can see this.</div>
 
       <article className="oa-card" style={{ padding: "22px 20px", display: "flex", flexDirection: "column", gap: 18 }}>
         <div className="oa-eyebrow" style={{ color: "var(--mute)" }}>This month so far</div>
@@ -103,25 +163,6 @@ export default function BriefPage() {
           </div>
           <div style={{ display: "flex", gap: 14, fontSize: 11, letterSpacing: ".08em", color: "var(--mute)", marginTop: 6 }}>
             {shownWeeks.map((_, i) => <span key={i} style={{ flex: 1, textAlign: "center" }}>WEEK {i + 1}</span>)}
-          </div>
-        </div>
-      </article>
-
-      <article className="oa-card" style={{ padding: 18 }}>
-        <div style={{ display: "flex", gap: 14 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async" className="oa-av" src="/img/coach.webp" alt="" />
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div className="oa-eyebrow">Coach&rsquo;s note{latest ? ` · ${monthLabel(latest.week_start)}` : ""}</div>
-            <p className="oa-note">
-              {isLoading ? "…" : latest?.note || "Each month your coach writes how your month went and what to improve. Your first brief follows your first month."}
-            </p>
-            {latest?.focus && (
-              <div className="oa-focus">
-                <div className="oa-eyebrow" style={{ color: "var(--mute)" }}>Points to improve</div>
-                <p className="oa-note" style={{ marginTop: 6 }}>{latest.focus}</p>
-              </div>
-            )}
           </div>
         </div>
       </article>

@@ -21,7 +21,7 @@ export default function CoachPage() {
         meId={profile.id}
         otherName="Tomash"
         otherAvatar="/img/coach.webp"
-        emptyText="Ask for a private session, change your plan, or tell me how you feel. Only you and your coach can read this conversation."
+        emptyText="Ask a question, or tell me how you feel. Only you and your coach can read this conversation."
         placeholder="Message your coach"
       />
     </main>

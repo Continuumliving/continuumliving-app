@@ -1,4 +1,4 @@
-export type Development = "designhills" | "alcantara";
+export type Development = "tyrian" | "alcantara";
 export type Intensity = "high" | "low";
 export type EventKind =
   | "dining"
@@ -84,10 +84,10 @@ export interface SessionHistoryRow {
 }
 
 export const DEVELOPMENTS: Record<Development, DevelopmentRow> = {
-  designhills: {
-    id: "designhills",
-    name: "Design Hills",
-    location: "Marbella",
+  tyrian: {
+    id: "tyrian",
+    name: "Tyrian Residences",
+    location: "Estepona",
     series: "Series One",
     accent: "terracotta",
   },

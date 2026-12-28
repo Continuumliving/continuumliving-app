@@ -70,7 +70,7 @@ export default function HomePage() {
       ) : (
         <Link href="/classes" className="oa-hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img fetchPriority="high" decoding="async" src="/img/dh/gym_marble.webp" alt="" />
+          <img fetchPriority="high" decoding="async" src="/img/tyrian/yoga.webp" alt="" />
           <div className="oa-shade" />
           <div className="txt">
             <div className="oa-eyebrow g">This week</div>
@@ -99,8 +99,8 @@ export default function HomePage() {
         </div>
         <Link href="/brief" className="oa-card oa-stat oa-dark">
           <div className="k">Health brief</div>
-          <div className="oa-big" style={{ marginTop: 12 }}>Monthly</div>
-          <div style={{ fontSize: 12.5, color: "#cfcac0", marginTop: 4 }}>Written by your coach</div>
+          <div className="oa-big" style={{ marginTop: 12 }}>44.1 <small style={{ color: "var(--gold)" }}>+2.3</small></div>
+          <div style={{ fontSize: 12.5, color: "#cfcac0", marginTop: 4 }}>VO₂ max, since your first test</div>
         </Link>
       </div>
 
@@ -109,7 +109,7 @@ export default function HomePage() {
         <img loading="lazy" decoding="async" className="oa-av" src="/img/coach.webp" alt="" />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 500 }}>Tomash · Coach</div>
-          <div className="oa-sub" style={{ fontSize: 13, marginTop: 2 }}>Questions, a private session, or a change of plan.</div>
+          <div className="oa-sub" style={{ fontSize: 13, marginTop: 2 }}>A direct line for questions and advice.</div>
         </div>
         <div className="oa-dot" />
       </Link>
@@ -117,15 +117,15 @@ export default function HomePage() {
       {nextEvent && (
         <Link href="/events" className="oa-card oa-dark oa-event-mini">
           <LogoMark className="oa-wm" />
-          <div className="oa-eyebrow g" style={{ position: "relative" }}>Owners event · {eventWhen(nextEvent)}</div>
+          <div className="oa-eyebrow g" style={{ position: "relative" }}>Sport event · {eventWhen(nextEvent)}</div>
           <div style={{ fontSize: 19, fontWeight: 500, marginTop: 6, position: "relative" }}>{nextEvent.title}</div>
           <div style={{ fontSize: 13, opacity: 0.75, marginTop: 2, position: "relative" }}>
-            {going ? "You are going ✓" : `${Math.max(eventLeft, 0)} seats left`}
+            {going ? "You are going ✓" : `${Math.max(eventLeft, 0)} places left`}
           </div>
         </Link>
       )}
 
-      <div className="oa-footnote">Design Hills by Sierra Blanca Estates · Concept by Continuum Living</div>
+      <div className="oa-footnote">Tyrian Residences · Programme by Continuum Living</div>
     </main>
   );
 }

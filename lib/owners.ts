@@ -45,7 +45,7 @@ export function classCategory(c: ClassRow): string {
 
 export interface DayChip {
   iso: string; // yyyy-mm-dd
-  weekday: number; // 0=Sun..6=Sat
+  weekday: number; // 1=Mon..7=Sun, as in ClassRow.day
   short: string; // MON
   date: number; // 14
 }
@@ -58,7 +58,7 @@ export function nextSevenDays(): DayChip[] {
     const iso = madridDateOffsetISO(i);
     const [y, m, d] = iso.split("-").map(Number);
     const wd = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
-    out.push({ iso, weekday: wd, short: SHORT[wd], date: d });
+    out.push({ iso, weekday: wd === 0 ? 7 : wd, short: SHORT[wd], date: d });
   }
   return out;
 }
