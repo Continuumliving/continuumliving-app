@@ -1383,3 +1383,16 @@ body { overscroll-behavior-y: none; }
 .ty-txt { gap: 1px; }
 .ty-txt .n { font-size: 19px; line-height: 1.02; }
 .oa .ty-btn:not(.big) { width: 72px; padding: 8px 0; }
+
+/* private 1:1 class on request */
+.oa a.ty-btn { text-decoration: none; }
+.ty-dates { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 16px; }
+.ty-dates button, .ty-pick button { font: 400 14.5px var(--sans); color: var(--ink); background: transparent; border: 1px solid #d8cbb8; border-radius: 12px; cursor: pointer; padding: 0; }
+.ty-dates button { height: 54px; font-size: 17px; line-height: 1.2; }
+.ty-dates span { display: block; font-size: 12px; opacity: .75; }
+.ty-pick { display: grid; grid-template-columns: 52px 1fr; align-items: center; margin-top: 9px; }
+.ty-pick .l { font-size: 14px; color: var(--mute); }
+.ty-pick .c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.ty-pick button { height: 44px; }
+.ty-dates button[aria-pressed="true"], .ty-pick button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #f7f2ea; }
+.ty-txt .n, .ty-in h2 { font-feature-settings: "lnum"; }

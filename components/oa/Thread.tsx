@@ -58,7 +58,10 @@ export function Thread({ residentId, meId, otherName, otherAvatar, emptyText, pl
   useEffect(() => {
     if (msgs && msgs.length !== count.current) {
       count.current = msgs.length;
-      endRef.current?.scrollIntoView({ block: "end" });
+      const down = () => window.scrollTo(0, document.documentElement.scrollHeight);
+      down();
+      const t = setTimeout(down, 120);
+      return () => clearTimeout(t);
     }
   }, [msgs]);
 

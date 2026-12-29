@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { PrivateRequest } from "@/components/oa/PrivateRequest";
 import { Sheet } from "@/components/oa/Sheet";
 import { useActions } from "@/components/oa/useActions";
 import { useBookings, useClassCounts, useClasses } from "@/lib/data-context";
@@ -80,6 +81,7 @@ export default function ClassesPage() {
           );
         })}
       </div>
+      <PrivateRequest />
       {sel && (
         <Sheet image={classImage(sel.c)} onClose={close}>
           <div className="oa-eyebrow">{formatLongDate(sel.iso)} · {sel.c.time}</div>
