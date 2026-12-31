@@ -10,7 +10,7 @@ export function getServerClient() {
   const anonKey = supabaseAnonKey();
   if (!url || !anonKey) {
     throw new Error(
-      "Supabase credentials missing. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.",
+      "Supabase credentials missing. Set NEXT_PUBLIC_TYRIAN_SUPABASE_URL and NEXT_PUBLIC_TYRIAN_SUPABASE_KEY.",
     );
   }
 

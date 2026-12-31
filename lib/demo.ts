@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
- * Tyrian Residences demo build.
- *
- * On this branch the app runs without Supabase: every query goes to an
- * in-memory store seeded with Tyrian classes, events and one demo owner.
- * Nothing is read from or written to the live database.
+ * Without its own database settings (NEXT_PUBLIC_TYRIAN_SUPABASE_URL) the app
+ * runs as a demo: every query goes to an in-memory store seeded with Tyrian
+ * classes, events and one demo owner. With the settings it is the real app.
  */
 import { madridDateOffsetISO, todayMadridISO } from "./dates";
+import { supabaseUrl } from "./supabase/env";
 
-export const DEMO = true;
+export const DEMO = supabaseUrl() === "";
 
 type Row = Record<string, any>;
 
@@ -56,7 +55,7 @@ function seed(): Record<string, Row[]> {
     cls("c-wed", 3, "08:30", "Yoga", "Garden terrace", "low", A("terrace"), "Mobility, balance and breathing. The recovery day of the week.", "Mobility"),
     cls("c-thu", 4, "08:30", "Strength, upper body", "Gym", "high", A("upper"), "Pushing, pulling and carrying. For the back, shoulders and grip.", "Strength"),
     cls("c-fri", 5, "08:30", "Pilates", "Pilates studio", "low", A("pilates"), "Slow, controlled work for the core, the spine and posture.", "Core"),
-    { ...cls("c-sun", 7, "09:30", "Social Run", "Along the coast", "low", A("coast"), "Run or walk at an easy pace, with your neighbours and guests. We start and end at Tyrian, with time for coffee.", "Together"), capacity: 20, duration_min: 45 },
+    { max_guests: 3, ...cls("c-sun", 7, "09:30", "Social Run", "Along the coast", "low", A("coast"), "Run or walk at an easy pace, with your neighbours and guests. We start and end at Tyrian, with time for coffee.", "Together"), capacity: 20, duration_min: 45 },
   ];
   const byId = new Map(classes.map((c) => [c.id, c]));
 
@@ -101,6 +100,9 @@ function seed(): Record<string, Row[]> {
   const monthsBack = (k: number) => madridDateOffsetISO(-91 * k).slice(0, 7) + "-05";
   const health_metrics: Row[] = [];
   const series: Array<[string, number[]]> = [
+    ["wellness_age", [54, 52, 50, 48]],
+    ["vo2max", [40.6, 41.8, 44.1, 45.7]],
+    ["grip", [35, 37, 39, 41]],
     ["weight", [81.2, 80.1, 79.0, 78.4]],
     ["body_fat", [19.4, 18.3, 17.5, 16.8]],
     ["avg_hr", [134, 131, 129, 128]],
@@ -120,7 +122,7 @@ function seed(): Record<string, Row[]> {
     { id: "cm-3", resident_id: OWNER_ID, sender_id: COACH_ID, body: "Your new Health Brief is ready. Try Pilates on Friday, it will help your back.", created_at: madridDateOffsetISO(-1) + "T17:40:00Z", read_at: null },
   ];
 
-  return { classes, events, bookings, session_history, event_rsvps, profiles, health_metrics, weekly_briefs, coach_messages, health_profiles: [], push_subscriptions: [] };
+  return { classes, events, bookings, session_history, event_rsvps, profiles, health_metrics, weekly_briefs, coach_messages, health_profiles: [], private_sessions: [], push_subscriptions: [] };
 }
 
 let DB: Record<string, Row[]> | null = null;
@@ -180,6 +182,7 @@ class Query implements PromiseLike<any> {
         const row = { id: `x-${++seq}`, created_at: now, ...p };
         if (this.table === "bookings") row.attended = null;
         if (this.table === "coach_messages") row.read_at = null;
+        if (this.table === "private_sessions") row.status = "requested";
         store.push(row);
         rows.push(row);
       }

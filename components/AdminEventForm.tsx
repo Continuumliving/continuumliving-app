@@ -21,7 +21,7 @@ export function AdminEventForm({ initial }: { initial?: EventRow }) {
   const [capacity, setCapacity] = useState(initial?.capacity ?? 12);
   const [kind, setKind] = useState<EventKind>(initial?.kind ?? "social");
   const [description, setDescription] = useState(initial?.description ?? "");
-  const [image, setImage] = useState(initial?.image ?? "dinner");
+  const [image, setImage] = useState(initial?.image ?? "/img/tyrian/lobby-43.webp");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

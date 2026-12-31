@@ -25,7 +25,7 @@ export default async function AdminInbox() {
         <div className="oa-sub" style={{ marginTop: 4 }}>{unread > 0 ? `${unread} unread` : "All caught up"}</div>
       </div>
       {failed && (
-        <div className="oa-card oa-empty"><p>The inbox could not be loaded. Has migration 0007 been run in Supabase?</p></div>
+        <div className="oa-card oa-empty"><p>The inbox could not be loaded.</p></div>
       )}
       {!failed && rows.length === 0 && (
         <div className="oa-card oa-empty"><p>No conversations yet. When a resident writes from the Coach tab, it appears here.</p></div>

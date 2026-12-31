@@ -39,6 +39,7 @@ export interface ClassRow {
   description: string;
   active: boolean;
   capacity: number;
+  max_guests?: number;
   image?: string | null;
   category?: string | null;
 }
@@ -49,6 +50,7 @@ export interface BookingRow {
   class_id: string;
   session_date: string; // yyyy-mm-dd
   created_at: string;
+  guests?: number;
   attended?: boolean | null;
 }
 
@@ -99,3 +101,19 @@ export const DEVELOPMENTS: Record<Development, DevelopmentRow> = {
     accent: "olive",
   },
 };
+
+export interface PrivateSessionRow {
+  id: string;
+  resident_id: string;
+  kind: "private" | "catch_up";
+  missed_title: string | null;
+  missed_date: string | null;
+  preferred_date: string;
+  part_of_day: "Morning" | "Afternoon" | "Evening";
+  place: string;
+  focus: string;
+  status: "requested" | "confirmed" | "declined" | "cancelled";
+  session_date: string | null;
+  session_time: string | null;
+  created_at: string;
+}

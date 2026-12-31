@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useToast } from "./Toast";
 import { ImagePicker } from "./oa/ImagePicker";
 import { getBrowserClient } from "@/lib/supabase/client";
-import { imageSrc } from "@/lib/owners";
+import { TYRIAN_PHOTOS } from "@/lib/owners";
 import type { ClassRow, Intensity } from "@/lib/types";
 
-const DAYS: Array<[number, string]> = [[1, "Mon"], [2, "Tue"], [3, "Wed"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [0, "Sun"]];
+const DAYS: Array<[number, string]> = [[1, "Mon"], [2, "Tue"], [3, "Wed"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [7, "Sun"]];
 
 export function AdminClassForm({ initial }: { initial?: ClassRow }) {
   const router = useRouter();
@@ -19,12 +19,13 @@ export function AdminClassForm({ initial }: { initial?: ClassRow }) {
   const [title, setTitle] = useState(initial?.title ?? "");
   const [venue, setVenue] = useState(initial?.venue ?? "");
   const [intensity, setIntensity] = useState<Intensity>(initial?.intensity ?? "high");
-  const [category, setCategory] = useState(initial?.category ?? "Push");
-  const [coach, setCoach] = useState(initial?.coach ?? "Tomash");
+  const [category, setCategory] = useState(initial?.category ?? "Strength");
+  const [coach, setCoach] = useState(initial?.coach ?? "Tomash Marko");
   const [duration, setDuration] = useState(initial?.duration_min ?? 60);
   const [capacity, setCapacity] = useState(initial?.capacity ?? 8);
+  const [maxGuests, setMaxGuests] = useState(initial?.max_guests ?? 0);
   const [description, setDescription] = useState(initial?.description ?? "");
-  const [image, setImage] = useState(initial?.image ?? imageSrc(null, initial?.title ?? "").replace("/img/", "").replace(".webp", ""));
+  const [image, setImage] = useState(initial?.image ?? TYRIAN_PHOTOS[3]);
   const [active, setActive] = useState(initial?.active ?? true);
 
   async function submit(e: React.FormEvent) {
@@ -36,7 +37,7 @@ export function AdminClassForm({ initial }: { initial?: ClassRow }) {
     setBusy(true);
     const payload = {
       day, time, title: title.trim(), venue: venue.trim(), intensity, category,
-      coach: coach.trim() || "Tomash", duration_min: duration, capacity,
+      coach: coach.trim() || "Tomash", duration_min: duration, capacity, max_guests: maxGuests,
       description: description.trim(), image, active,
     };
     const sb = getBrowserClient();
@@ -97,11 +98,14 @@ export function AdminClassForm({ initial }: { initial?: ClassRow }) {
       </div>
       <div className="oa-label">Category
         <div className="oa-seg">
-          {["Push", "Restore", "Explore"].map((c) => (
+          {["Heart", "Strength", "Mobility", "Core", "Together"].map((c) => (
             <button type="button" key={c} className={category === c ? "on" : ""} onClick={() => setCategory(c)}>{c}</button>
           ))}
         </div>
       </div>
+      <label className="oa-label">Guests per owner (0 = owners only)
+        <input className="oa-input" type="number" min={0} max={10} value={maxGuests} onChange={(e) => setMaxGuests(Number(e.target.value))} />
+      </label>
       <label className="oa-label">Coach
         <input className="oa-input" value={coach} onChange={(e) => setCoach(e.target.value)} />
       </label>

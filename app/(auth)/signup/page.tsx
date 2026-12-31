@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { InlineNotice } from "@/components/InlineNotice";
 import { getBrowserClient } from "@/lib/supabase/client";
-import { DEVELOPMENTS } from "@/lib/types";
-import type { Development } from "@/lib/types";
 
 type Status =
   | { kind: "idle" }
@@ -20,8 +18,9 @@ export default function SignUpPage() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [development, setDevelopment] = useState<Development | "">("tyrian");
-  const [unit, setUnit] = useState("");
+  const [code, setCode] = useState("");
+  // the QR code on the access card opens /signup?code=…
+  useEffect(() => setCode(new URLSearchParams(window.location.search).get("code")?.toUpperCase() ?? ""), []);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -33,8 +32,7 @@ export default function SignUpPage() {
       !lastName ||
       !email ||
       !password ||
-      !development ||
-      !unit
+      !code.trim()
     ) {
       setStatus({ kind: "error", message: "Please complete every field." });
       return;
@@ -65,11 +63,11 @@ export default function SignUpPage() {
         email: email.trim(),
         password,
         options: {
+          emailRedirectTo: `${window.location.origin}/auth/confirm?next=/today`,
           data: {
             first_name: firstName.trim(),
             last_name: lastName.trim(),
-            development,
-            unit_number: unit.trim(),
+            invite_code: code.trim().toUpperCase(),
           },
         },
       });
@@ -83,14 +81,11 @@ export default function SignUpPage() {
             message: "That email is already registered. Please sign in instead.",
           });
         } else if (m.includes("database") || m.includes("unexpected")) {
-          // Typical sign that a post-signup trigger raised — the hardened
-          // migration in supabase/migrations/0002_signup_hardening.sql
-          // fixes this, and the client-side ensureMyProfile() fallback
-          // covers any profile row still missing on first app load.
+          // the database refuses every sign-up without a matching invitation
           setStatus({
             kind: "error",
             message:
-              "A database rule rejected signup. Run supabase/migrations/0002_signup_hardening.sql, then try again.",
+              "This code and email do not match an invitation. Use the email address your coach invited, or ask your coach for a new code.",
           });
         } else {
           setStatus({
@@ -152,8 +147,8 @@ export default function SignUpPage() {
         <em>your account.</em>
       </h1>
       <p className="intro">
-        Please enter the details provided with your residence. Your account is
-        linked to your development&apos;s membership.
+        For owners at Tyrian. You find your personal code on your access card
+        or in the invitation from your coach.
       </p>
       <form className="auth-form" onSubmit={submit} noValidate>
         <div className="field">
@@ -197,28 +192,14 @@ export default function SignUpPage() {
           />
         </div>
         <div className="field">
-          <label htmlFor="development">Residence</label>
-          <select
-            id="development"
-            value={development}
-            onChange={(e) => setDevelopment(e.target.value as Development | "")}
-          >
-            <option value="">Select your development</option>
-            {Object.values(DEVELOPMENTS).filter((d) => d.id === "tyrian").map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.location ? `${d.name} · ${d.location}` : d.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="unit">Apartment / Villa number</label>
+          <label htmlFor="code">Personal code</label>
           <input
-            id="unit"
+            id="code"
             type="text"
-            placeholder="e.g. Villa 11 or Apartment 304"
-            value={unit}
-            onChange={(e) => setUnit(e.target.value)}
+            autoComplete="off"
+            autoCapitalize="characters"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
           />
         </div>
 

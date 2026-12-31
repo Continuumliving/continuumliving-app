@@ -65,7 +65,8 @@ export function SignInForm() {
         );
         return;
       }
-      const next = params.get("next") || "/today";
+      const wanted = params.get("next") || "";
+      const next = /^\/(?![\/\\])/.test(wanted) ? wanted : "/today";
       router.replace(next);
     } catch (err) {
       console.error(err);
@@ -110,7 +111,7 @@ export function SignInForm() {
       </form>
       <div className="auth-footer">
         First time?
-        <Link href="/signup">Create account</Link>
+        <Link href="/signup">Use your invitation</Link>
       </div>
     </>
   );

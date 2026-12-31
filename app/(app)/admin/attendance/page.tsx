@@ -28,7 +28,7 @@ export default function AttendancePage() {
 
   const { data, mutate } = useSWR(`attendance:${day.iso}`, async () => {
     const [c, b] = await Promise.all([
-      sb.from("classes").select("*").eq("day", day.wd).order("time"),
+      sb.from("classes").select("*").eq("day", day.wd || 7).order("time"),
       sb.from("bookings").select("*").eq("session_date", day.iso),
     ]);
     const bookings = (b.data ?? []) as BookingRow[];
@@ -47,7 +47,7 @@ export default function AttendancePage() {
     mutate((d) => d && { ...d, bookings: d.bookings.map((x) => (x.id === b.id ? { ...x, attended: next } : x)) }, { revalidate: false });
     const { error } = await sb.from("bookings").update({ attended: next, attended_at: next === null ? null : new Date().toISOString() }).eq("id", b.id);
     if (error) {
-      toast("Could not save. Has migration 0010 been run?");
+      toast("Could not save.");
       mutate();
     }
   }
@@ -108,7 +108,7 @@ export default function AttendancePage() {
                 <div key={b.id} className="oa-li">
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 500 }}>{p ? `${p.first_name} ${p.last_name}` : "Resident"}</div>
-                    <div className="oa-meta">{p?.unit_number && p.unit_number !== "—" ? `Residence ${p.unit_number} · ` : ""}{b.attended === true ? "Attended" : b.attended === false ? "No-show" : "Not marked"}</div>
+                    <div className="oa-meta">{p?.unit_number && p.unit_number !== "—" ? `Residence ${p.unit_number} · ` : ""}{b.attended === true ? "Attended" : b.attended === false ? "No-show" : "Not marked"}{b.guests ? ` · ${b.guests} ${b.guests === 1 ? "guest" : "guests"}` : ""}</div>
                   </div>
                   <div className="oa-att">
                     <button className={`yes${b.attended === true ? " on" : ""}`} onClick={() => mark(b, true)} aria-label="Attended">✓</button>

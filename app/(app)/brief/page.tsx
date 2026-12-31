@@ -5,35 +5,39 @@ import useSWR from "swr";
 import { Sparkline } from "@/components/oa/Sparkline";
 import { useBookings, useClasses, useProfile } from "@/lib/data-context";
 import { madridDateOffsetISO } from "@/lib/dates";
-import { addMonthsISO, fetchMyBrief, fmtDate, fmtValue, monthLabel, summarise, thisQuarterStart, quarterLabel } from "@/lib/brief";
+import { addMonthsISO, fetchMyBrief, fmtDate, fmtValue, monthLabel, summarise, thisQuarterStart, quarterLabel, type Metric } from "@/lib/brief";
 import { getBrowserClient } from "@/lib/supabase/client";
 
 
-const VO2 = [41.8, 42.4, 43.2, 44.1];
-
-/** VO₂ max, quarter by quarter, over a photo of the coast. */
-function FitnessCard() {
-  const ms = thisQuarterStart();
-  const pts = VO2.map((v, i) => [38 + i * 91, 202 - ((v - 41.8) / 2.3) * 100]);
+/** VO₂ max per scan, over a photo of the coast. Only shown when there are real measurements. */
+function FitnessCard({ rows }: { rows: Metric[] }) {
+  const last4 = rows.slice(-4);
+  const vals = last4.map((r) => Number(r.value));
+  const lo = Math.min(...vals), span = Math.max(Math.max(...vals) - lo, 0.1);
+  const step = last4.length > 1 ? 273 / (last4.length - 1) : 0;
+  const pts = vals.map((v, i) => [last4.length > 1 ? 38 + i * step : 175, 202 - ((v - lo) / span) * 100]);
   let d = `M${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) d += ` C${pts[i - 1][0] + 42} ${pts[i - 1][1]} ${pts[i][0] - 42} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
+  for (let i = 1; i < pts.length; i++) d += ` C${pts[i - 1][0] + step / 2} ${pts[i - 1][1]} ${pts[i][0] - step / 2} ${pts[i][1]} ${pts[i][0]} ${pts[i][1]}`;
+  const end = pts.length - 1;
+  const now = vals[end];
+  const gain = Math.round((now - Number(rows[0].value)) * 10) / 10;
   return (
     <article className="oa-card ty-fit">
       <div className="t">
-        <div><div className="k">VO₂ max</div><b>44.1</b></div>
-        <div className="u">+2.3 since your first test</div>
+        <div><div className="k">VO₂ max, estimated</div><b>{fmtValue(now)}</b></div>
+        <div className="u">{rows.length > 1 ? `${gain > 0 ? "+" : ""}${fmtValue(gain)} since your first scan` : "Your first scan"}</div>
       </div>
       <div className="g">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img fetchPriority="high" decoding="async" src="/img/tyrian/coast-43.webp" alt="" />
-      <svg viewBox="0 0 350 262" role="img" aria-label="VO₂ max from 41.8 to 44.1 in four quarters">
+      <svg viewBox="0 0 350 262" role="img" aria-label={`VO₂ max ${fmtValue(now)}, ${last4.length} scans shown`}>
         <defs><linearGradient id="ty-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".32" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient></defs>
-        <path d={`${d} L${pts[3][0]} 262 L${pts[0][0]} 262Z`} fill="url(#ty-g)" />
-        <path d={d} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+        {pts.length > 1 && <path d={`${d} L${pts[end][0]} 262 L${pts[0][0]} 262Z`} fill="url(#ty-g)" />}
+        {pts.length > 1 && <path d={d} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />}
         {pts.map(([x, y], i) => (
-          <g key={i}>
-            <circle cx={x} cy={y} r={i === 3 ? 7 : 4} fill={i === 3 ? "#6b5a4c" : "#fff"} stroke="#fff" strokeWidth="2" />
-            <text x={x} y={246} fill="#fff" fontSize="13" textAnchor="middle">{quarterLabel(addMonthsISO(ms, (i - 3) * 3)).split(" ")[0]}</text>
+          <g key={last4[i].id}>
+            <circle cx={x} cy={y} r={i === end ? 7 : 4} fill={i === end ? "#6b5a4c" : "#fff"} stroke="#fff" strokeWidth="2" />
+            <text x={x} y={246} fill="#fff" fontSize="13" textAnchor="middle">{quarterLabel(last4[i].measured_on).split(" ")[0]}</text>
           </g>
         ))}
       </svg>
@@ -76,6 +80,8 @@ export default function BriefPage() {
   const latest = data?.briefs[0];
   const past = data?.briefs.slice(1) ?? [];
   const summary = data ? summarise(data.metrics) : [];
+  const vo2 = (data?.metrics ?? []).filter((m) => m.kind === "vo2max").sort((a, b) => a.measured_on.localeCompare(b.measured_on));
+  const three = summary.filter((x) => x.kind === "wellness_age" || x.kind === "grip" || x.kind === "body_fat");
 
   async function giveConsent() {
     setBusy(true);
@@ -84,7 +90,7 @@ export default function BriefPage() {
     setBusy(false);
   }
   async function withdraw() {
-    if (!window.confirm("Withdraw consent? Your recorded measurements will be deleted. Your coach's notes stay.")) return;
+    if (!window.confirm("Withdraw consent? Your measurements, goal and Health Briefs will be deleted for good.")) return;
     setBusy(true);
     await getBrowserClient().rpc("withdraw_health_consent");
     await mutate();
@@ -99,15 +105,16 @@ export default function BriefPage() {
         <div className="oa-sub" style={{ marginTop: 4 }}>{monthLabel(ms).split(" ")[0]} to {monthLabel(addMonthsISO(ms, 2)).split(" ")[0]} · quarter {quarterNo} of your programme</div>
       </div>
 
-      <FitnessCard />
+      {vo2.length > 0 && <FitnessCard rows={vo2} />}
 
       {data && !consent && (
         <div className="oa-card oa-empty" style={{ gap: 12 }}>
           <div className="oa-eyebrow">Your consent</div>
           <p>
-            To personalise your programme, your coach records your heart rate during sessions, your weight and body
-            fat percentage. They are visible only to you and your coach, are never shared with the building or the
-            developer, and you can delete them at any time here.
+            To personalise your programme, your coach records the results of your health scan (such as your Wellness Age,
+            estimated VO₂ max, strength and body composition), your heart rate during sessions and your quarterly brief.
+            Only you and your coach can see them. They are never shared with the building or the developer, and you can
+            withdraw and delete everything here at any time.
           </p>
           <button className="oa-pill gold" style={{ alignSelf: "flex-start", padding: "11px 18px" }} onClick={giveConsent} disabled={busy}>
             {busy ? "…" : "I agree"}
@@ -134,11 +141,11 @@ export default function BriefPage() {
         </div>
       </article>
 
-      <div className="oa-card ty-three">
-        <div><span>Strength</span><b>Improved</b></div>
-        <div><span>Mobility</span><b>Improved</b></div>
-        <div><span>Recovery</span><b>Good</b></div>
-      </div>
+      {three.length > 0 && (
+        <div className="oa-card ty-three" style={{ gridTemplateColumns: `repeat(${three.length}, 1fr)` }}>
+          {three.map((x) => <div key={x.kind}><span>{x.def.label}</span><b>{fmtValue(Number(x.last.value))}{x.kind === "wellness_age" ? "" : x.def.unit === "%" ? "%" : ` ${x.def.unit}`}</b></div>)}
+        </div>
+      )}
       <div className="oa-sub" style={{ textAlign: "center", fontSize: 13 }}>Only you and your coach can see this.</div>
 
       <article className="oa-card" style={{ padding: "22px 20px", display: "flex", flexDirection: "column", gap: 18 }}>
@@ -168,7 +175,7 @@ export default function BriefPage() {
 
       {consent && summary.length > 0 && (
         <>
-          <div className="oa-sec"><h2 className="oa-h2">Your measurements</h2><span className="oa-sub">heart rate during sessions</span></div>
+          <div className="oa-sec"><h2 className="oa-h2">Your measurements</h2><span className="oa-sub">since your first scan</span></div>
           <div className="oa-card oa-list">
             {summary.map((s) => (
               <div className="oa-li" key={s.kind}>
@@ -225,7 +232,7 @@ export default function BriefPage() {
 
       {consent && (
         <button className="oa-withdraw" onClick={withdraw} disabled={busy}>
-          Withdraw consent and delete my measurements
+          Withdraw consent and delete my health data
         </button>
       )}
     </main>

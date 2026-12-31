@@ -9,6 +9,12 @@ export const IMAGE_KEYS = [
   "sauna", "dinner", "hike", "pilates", "yoga", "tub",
 ] as const;
 
+/** Photos of Tyrian itself, for the class and event forms. */
+export const TYRIAN_PHOTOS = [
+  "runner", "lower", "upper", "gym", "rowers", "challenge", "pilates", "terrace", "garden", "coast",
+  "pool", "water", "coldwater", "lobby", "cinema", "golfsim", "road", "laconcha",
+].map((n) => `/img/tyrian/${n}-43.webp`);
+
 const KEYWORDS: Array<[RegExp, string]> = [
   [/box/i, "boxing"],
   [/hyrox|circuit/i, "gym"],

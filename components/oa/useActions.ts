@@ -12,16 +12,16 @@ export function useActions() {
   const m = useDataMutations();
   const [busy, setBusy] = useState<string | null>(null);
 
-  async function book(classId: string, sessionDate: string) {
+  async function book(classId: string, sessionDate: string, guests = 0) {
     setBusy(classId + sessionDate);
     try {
-      const row = await bookClass(getBrowserClient(), { classId, sessionDate });
+      const row = await bookClass(getBrowserClient(), { classId, sessionDate, guests });
       m.addBooking(row);
       toast("Booked");
     } catch (err) {
       const msg = (err as Error).message || "";
       if (/capacity/i.test(msg)) {
-        toast("This session is full");
+        toast(guests ? "Not enough places left" : "This session is full");
         m.revalidate("classCounts");
       } else if (/duplicate|unique/i.test(msg)) {
         const existing = await findBookingForClass(getBrowserClient(), classId, sessionDate);

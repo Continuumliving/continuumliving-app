@@ -1,12 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useToast } from "./Toast";
 import { getBrowserClient } from "@/lib/supabase/client";
 
 export function SignOutButton() {
-  const router = useRouter();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
 
@@ -16,8 +14,8 @@ export function SignOutButton() {
     try {
       const supabase = getBrowserClient();
       await supabase.auth.signOut();
-      router.replace("/signin");
-      router.refresh();
+      // a full page load, so nothing of this owner stays in memory
+      window.location.assign("/signin");
     } catch {
       toast("We could not sign you out just now.");
     } finally {

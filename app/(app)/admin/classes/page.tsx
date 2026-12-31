@@ -4,8 +4,8 @@ import { classImage } from "@/lib/owners";
 import type { ClassRow } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const ORDER = [1, 2, 3, 4, 5, 6, 0];
+const DAY = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const ORDER = [1, 2, 3, 4, 5, 6, 7];
 
 export default async function AdminClassesPage() {
   const { data, error } = await getRequestClient().from("classes").select("*").order("time", { ascending: true });

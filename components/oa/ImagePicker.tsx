@@ -1,11 +1,11 @@
 "use client";
 
-import { IMAGE_KEYS } from "@/lib/owners";
+import { TYRIAN_PHOTOS } from "@/lib/owners";
 
 export function ImagePicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div className="oa-picker" role="radiogroup" aria-label="Photo">
-      {IMAGE_KEYS.map((k) => (
+      {TYRIAN_PHOTOS.map((k) => (
         <button
           key={k}
           type="button"
@@ -15,7 +15,7 @@ export function ImagePicker({ value, onChange }: { value: string; onChange: (v: 
           onClick={() => onChange(k)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async" src={`/img/${k}.webp`} alt={k} />
+          <img loading="lazy" decoding="async" src={k} alt={k.replace(/^.*\/|-43.webp$/g, "")} />
         </button>
       ))}
     </div>

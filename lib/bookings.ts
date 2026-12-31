@@ -25,7 +25,7 @@ export async function fetchMyBookingsWithClass(
 
 export async function bookClass(
   supabase: SupabaseClient,
-  args: { classId: string; sessionDate: string },
+  args: { classId: string; sessionDate: string; guests?: number },
 ): Promise<BookingRow> {
   const { data: auth } = await supabase.auth.getUser();
   const uid = auth.user?.id;
@@ -36,6 +36,7 @@ export async function bookClass(
       profile_id: uid,
       class_id: args.classId,
       session_date: args.sessionDate,
+      ...(args.guests ? { guests: args.guests } : {}),
     })
     .select()
     .single();

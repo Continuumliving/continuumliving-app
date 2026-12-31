@@ -8,7 +8,7 @@ import { Sparkline } from "@/components/oa/Sparkline";
 import { getBrowserClient } from "@/lib/supabase/client";
 import { madridDateOffsetISO } from "@/lib/dates";
 import {
-  METRICS, METRIC_ORDER, addMonthsISO, fetchResidentBrief, fmtDate, fmtValue, monthLabel, summarise, thisMonthStart,
+  METRICS, METRIC_ORDER, addMonthsISO, fetchResidentBrief, fmtDate, fmtValue, quarterLabel, summarise, thisQuarterStart,
   type MetricKind,
 } from "@/lib/brief";
 
@@ -28,7 +28,7 @@ export default function AdminResidentBrief({ params }: { params: { id: string } 
   });
   const { data, mutate, error } = useSWR(`brief:${rid}`, () => fetchResidentBrief(sb, rid), { revalidateOnMount: true, revalidateIfStale: true });
 
-  const thisWs = thisMonthStart();
+  const thisWs = thisQuarterStart();
   const [ws, setWs] = useState(thisWs);
   const current = useMemo(() => data?.briefs.find((b) => b.week_start === ws), [data, ws]);
   const [note, setNote] = useState("");
@@ -50,7 +50,7 @@ export default function AdminResidentBrief({ params }: { params: { id: string } 
     setCnotes(data.profile.coach_notes ?? "");
   }, [data?.profile]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const [kind, setKind] = useState<MetricKind>("avg_hr");
+  const [kind, setKind] = useState<MetricKind>("wellness_age");
   const [val, setVal] = useState("");
   const [on, setOn] = useState(madridDateOffsetISO(0));
   const [busy, setBusy] = useState<string | null>(null);
@@ -75,7 +75,7 @@ export default function AdminResidentBrief({ params }: { params: { id: string } 
       { onConflict: "resident_id,week_start" },
     );
     setBusy(null);
-    if (e) return toast("Could not save the brief");
+    if (e) return toast(consent ? "Could not save the brief" : "Consent is needed first");
     await mutate();
     if (publish === true && !current?.published) {
       fetch("/api/notify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ residentId: rid, kind: "brief", preview: note.slice(0, 120) }) }).catch(() => {});
@@ -121,7 +121,7 @@ export default function AdminResidentBrief({ params }: { params: { id: string } 
     await mutate();
   }
 
-  const weeks = Array.from(new Set([thisWs, addMonthsISO(thisWs, -1), ...(data?.briefs.map((b) => b.week_start) ?? [])])).sort().reverse();
+  const weeks = Array.from(new Set([thisWs, addMonthsISO(thisWs, -3), ...(data?.briefs.map((b) => b.week_start) ?? [])])).sort().reverse();
 
   return (
     <main className="oa">
@@ -137,21 +137,21 @@ export default function AdminResidentBrief({ params }: { params: { id: string } 
         </div>
         <Link href={`/admin/messages/${rid}`} className="oa-pill line">Message</Link>
       </div>
-      {error && <div className="oa-card oa-empty"><p>Could not load. Has migration 0009 been run in Supabase?</p></div>}
+      {error && <div className="oa-card oa-empty"><p>Could not load.</p></div>}
 
       {/* weekly brief */}
       <section className="oa-card oa-form">
         <div className="oa-row">
-          <div className="oa-eyebrow">Monthly brief</div>
-          <select className="oa-input oa-select" value={ws} onChange={(e) => setWs(e.target.value)} aria-label="Month">
-            {weeks.map((w) => <option key={w} value={w}>{w === thisWs ? `This month · ${monthLabel(w)}` : monthLabel(w)}</option>)}
+          <div className="oa-eyebrow">Quarterly brief</div>
+          <select className="oa-input oa-select" value={ws} onChange={(e) => setWs(e.target.value)} aria-label="Quarter">
+            {weeks.map((w) => <option key={w} value={w}>{w === thisWs ? `This quarter · ${quarterLabel(w)}` : quarterLabel(w)}</option>)}
           </select>
         </div>
-        <label className="oa-label">How the month went
+        <label className="oa-label">How the quarter went
           <textarea className="oa-input" rows={6} maxLength={4000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Sessions, effort, energy, what went well." />
         </label>
         <label className="oa-label">Points to improve
-          <textarea className="oa-input" rows={3} maxLength={1000} value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="One or two clear points for next month." />
+          <textarea className="oa-input" rows={3} maxLength={1000} value={focus} onChange={(e) => setFocus(e.target.value)} placeholder="One or two clear points for next quarter." />
         </label>
         <div className="oa-row" style={{ justifyContent: "flex-start", gap: 10, flexWrap: "wrap" }}>
           {current?.published ? (

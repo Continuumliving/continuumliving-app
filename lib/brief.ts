@@ -1,9 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { madridDateOffsetISO, todayMadridISO } from "./dates";
 
-export type MetricKind = "avg_hr" | "max_hr" | "weight" | "body_fat";
+export type MetricKind = "wellness_age" | "vo2max" | "grip" | "muscle" | "avg_hr" | "max_hr" | "weight" | "body_fat";
 
 export const METRICS: Record<MetricKind, { label: string; unit: string; better: "up" | "down" | "none" }> = {
+  wellness_age: { label: "Wellness Age", unit: "years", better: "down" },
+  vo2max: { label: "VO₂ max, estimated", unit: "ml/kg/min", better: "up" },
+  grip: { label: "Grip strength", unit: "kg", better: "up" },
+  muscle: { label: "Muscle mass", unit: "kg", better: "up" },
   avg_hr: { label: "Average heart rate", unit: "bpm", better: "none" },
   max_hr: { label: "Maximum heart rate", unit: "bpm", better: "none" },
   weight: { label: "Weight", unit: "kg", better: "none" },

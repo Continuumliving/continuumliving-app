@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import useSWR from "swr";
 import { LogoMark } from "@/components/oa/Icons";
 import {
   useBookings,
@@ -12,7 +13,9 @@ import {
   useRsvps,
 } from "@/lib/data-context";
 import { formatLongDate, greeting, todayMadridISO, madridDateOffsetISO } from "@/lib/dates";
+import { fetchMyBrief, fmtValue } from "@/lib/brief";
 import { classImage, countKey, eventWhen, initials } from "@/lib/owners";
+import { getBrowserClient } from "@/lib/supabase/client";
 
 const WEEK_TARGET = 5;
 
@@ -24,6 +27,7 @@ export default function HomePage() {
   const events = useEvents();
   const eventCounts = useEventCounts();
   const rsvps = useRsvps();
+  const { data: brief } = useSWR("continuum:brief", () => fetchMyBrief(getBrowserClient()), { revalidateOnMount: true });
   if (!profile) return null;
 
   const today = todayMadridISO();
@@ -35,6 +39,8 @@ export default function HomePage() {
     .sort((x, y) => (x.b.session_date + x.c.time).localeCompare(y.b.session_date + y.c.time));
   const thisWeek = upcoming.filter((u) => u.b.session_date <= weekEnd).length;
   const next = upcoming[0];
+  const vo2 = (brief?.metrics ?? []).filter((m) => m.kind === "vo2max").sort((a, b) => a.measured_on.localeCompare(b.measured_on)).map((m) => Number(m.value));
+  const gain = vo2.length > 1 ? Math.round((vo2[vo2.length - 1] - vo2[0]) * 10) / 10 : 0;
   const ring = (Math.min(thisWeek, WEEK_TARGET) / WEEK_TARGET) * 113.1;
 
   const nextEvent = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
@@ -99,8 +105,14 @@ export default function HomePage() {
         </div>
         <Link href="/brief" className="oa-card oa-stat oa-dark">
           <div className="k">Health brief</div>
-          <div className="oa-big" style={{ marginTop: 12 }}>44.1 <small style={{ color: "var(--gold)" }}>+2.3</small></div>
-          <div style={{ fontSize: 12.5, color: "var(--mute)", marginTop: 4 }}>VO₂ max, since your first test</div>
+          {vo2.length > 0 ? (
+            <>
+              <div className="oa-big" style={{ marginTop: 12 }}>{fmtValue(vo2[vo2.length - 1])} {gain !== 0 && <small style={{ color: "var(--gold)" }}>{gain > 0 ? "+" : ""}{fmtValue(gain)}</small>}</div>
+              <div style={{ fontSize: 12.5, color: "var(--mute)", marginTop: 4 }}>VO₂ max{gain !== 0 ? ", since your first scan" : ""}</div>
+            </>
+          ) : (
+            <div style={{ fontSize: 14, color: "var(--mute)", marginTop: 12, lineHeight: 1.4 }}>{brief && !brief.profile.consent_at ? "Give your consent to start" : "Starts with your first health scan"}</div>
+          )}
         </Link>
       </div>
 

@@ -1396,3 +1396,6 @@ body { overscroll-behavior-y: none; }
 .ty-pick button { height: 44px; }
 .ty-dates button[aria-pressed="true"], .ty-pick button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #f7f2ea; }
 .ty-txt .n, .ty-in h2 { font-feature-settings: "lnum"; }
+
+.oa .ty-link, .ty-in .ty-link { display: block; width: 100%; margin-top: 14px; padding: 8px 0; background: none; border: 0; font: 400 14.5px var(--sans); color: var(--gold-d); text-align: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.oa-code { font-family: ui-monospace, Menlo, monospace; font-size: 15px; letter-spacing: .08em; }

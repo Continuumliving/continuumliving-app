@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentProfile, getRequestClient } from "@/lib/auth-cache";
 import { isAdmin } from "@/lib/profile";
 import { madridDateOffsetISO, todayMadridISO } from "@/lib/dates";
-import { thisMonthStart } from "@/lib/brief";
+import { thisQuarterStart } from "@/lib/brief";
 
 export const dynamic = "force-dynamic";
 
@@ -18,8 +18,8 @@ export default async function AdminIndex() {
   const sb = getRequestClient();
   const today = todayMadridISO();
   const from30 = madridDateOffsetISO(-30);
-  const ms = thisMonthStart();
-  const [people, classes, events, bookings, rsvps, unread, briefs] = await Promise.all([
+  const ms = thisQuarterStart();
+  const [people, classes, events, bookings, rsvps, unread, briefs, requests, invites] = await Promise.all([
     sb.from("profiles").select("id, first_name, last_name, email, unit_number, role, joined_at").order("joined_at", { ascending: false }),
     sb.from("classes").select("id, active"),
     sb.from("events").select("id, date"),
@@ -27,7 +27,11 @@ export default async function AdminIndex() {
     sb.from("event_rsvps").select("event_id"),
     sb.rpc("my_unread_count"),
     sb.from("weekly_briefs").select("resident_id, published").eq("week_start", ms),
+    sb.from("private_sessions").select("id").eq("status", "requested"),
+    sb.from("invitations").select("id, used_at, role"),
   ]);
+  const asked = (requests.data ?? []).length;
+  const waiting = (invites.data ?? []).filter((i) => !i.used_at && i.role === "user").length;
 
   const residents = ((people.data ?? []) as P[]).filter((p) => p.role !== "admin");
   const bk = (bookings.data ?? []) as B[];
@@ -46,10 +50,12 @@ export default async function AdminIndex() {
 
   const tiles = [
     { href: "/admin/messages", t: "Inbox", s: unreadN ? `${unreadN} unread` : "All caught up", badge: unreadN, dark: true },
-    { href: "/admin/briefs", t: "Health briefs", s: `${published} of ${residents.length} published this month` },
+    { href: "/admin/requests", t: "Requests", s: asked ? `${asked} private to answer` : "Private sessions", badge: asked },
+    { href: "/admin/briefs", t: "Health briefs", s: `${published} of ${residents.length} published this quarter` },
     { href: "/admin/attendance", t: "Attendance", s: toMark ? `${toMark} to mark` : "Up to date", badge: toMark },
     { href: "/admin/classes", t: "Classes", s: `${activeClasses} a week` },
     { href: "/admin/events", t: "Events", s: `${upcomingEvents} upcoming · ${(rsvps.data ?? []).length} seats taken` },
+    { href: "/admin/invites", t: "Invitations", s: waiting ? `${waiting} waiting` : "Invite an owner" },
   ];
 
   return (

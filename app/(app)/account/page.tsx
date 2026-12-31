@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { LogoMark } from "@/components/oa/Icons";
 import { SignOutButton } from "@/components/SignOutButton";
+import { DeleteAccount } from "@/components/oa/DeleteAccount";
 import { useActions } from "@/components/oa/useActions";
 import { PushToggle } from "@/components/oa/PushToggle";
 import { useBookings, useClasses, useProfile, useRsvps, useEvents } from "@/lib/data-context";
@@ -60,7 +61,7 @@ export default function AccountPage() {
       </div>
 
       <div className="oa-grid4">
-        <div className="oa-card oa-stat"><div className="k">Sessions</div><div className="oa-big" style={{ marginTop: 6 }}>{past.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>this quarter</div></div>
+        <div className="oa-card oa-stat"><div className="k">Sessions</div><div className="oa-big" style={{ marginTop: 6 }}>{past.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>in total</div></div>
         <div className="oa-card oa-stat"><div className="k">This month</div><div className="oa-big" style={{ marginTop: 6 }}>{thisMonth.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>{hiMonth} high · {thisMonth.length - hiMonth} low</div></div>
         <div className="oa-card oa-stat"><div className="k">Upcoming</div><div className="oa-big" style={{ marginTop: 6 }}>{upcoming.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>classes booked</div></div>
         <div className="oa-card oa-stat"><div className="k">Events</div><div className="oa-big" style={{ marginTop: 6 }}>{myEvents.length}</div><div className="oa-sub" style={{ fontSize: 12 }}>seats reserved</div></div>
@@ -113,6 +114,7 @@ export default function AccountPage() {
         {profile.role === "admin" && <Link className="oa-kv" href="/admin"><span>Coach & admin</span><span style={{ color: "var(--gold-d)" }}>Open admin panel ›</span></Link>}
       </div>
       <div style={{ alignSelf: "center", minWidth: 200 }}><SignOutButton /></div>
+      {profile.role !== "admin" && <DeleteAccount />}
       <div className="oa-footnote">Tyrian Residences · Programme by Continuum Living</div>
     </main>
   );

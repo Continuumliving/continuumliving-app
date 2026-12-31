@@ -64,7 +64,6 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith("/auth/") ||
     pathname.startsWith("/img/") ||
     pathname === "/sw.js" ||
-    pathname === "/env-check" ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/icon") ||
     pathname.startsWith("/apple-icon") ||
